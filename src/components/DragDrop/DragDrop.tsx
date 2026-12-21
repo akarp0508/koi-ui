@@ -1,0 +1,129 @@
+import { createContext, useContext, useRef, useState, type ReactNode } from 'react'
+import { canDrop, insertionIndex, type DockRules, type Move } from './dragRules'
+
+/** How far (px) the pointer must travel before a press becomes a drag, so plain clicks still work. */
+const DRAG_THRESHOLD = 4
+
+export type DragState = {
+  id: string
+  type: string
+  fromDock: string
+  /** Pointer position and the size/offset of the picked-up item, for the floating copy. */
+  x: number
+  y: number
+  width: number
+  height: number
+  offsetX: number
+  offsetY: number
+  /** The dock under the pointer, and whether it takes this item. */
+  hoverDock?: { id: string; accepted: boolean }
+  /** Where the item would land. Missing when there is no accepting dock under the pointer. */
+  target?: { dockId: string; index: number }
+}
+
+type DockRegistration = DockRules & { element: HTMLElement }
+
+type DragContext = {
+  drag?: DragState
+  registerDock: (id: string, registration: DockRegistration) => () => void
+  press: (event: React.PointerEvent, item: { id: string; type: string; fromDock: string }) => void
+}
+
+const DragContext = createContext<DragContext | undefined>(undefined)
+
+export function useDrag() {
+  const context = useContext(DragContext)
+  if (!context) throw new Error('Dock and Draggable must be inside a DragDropProvider')
+  return context
+}
+
+/** Direct children of a dock that are items, not counting the one being dragged. */
+function itemsOf(dock: HTMLElement) {
+  return [...dock.children].filter(
+    (child): child is HTMLElement => child instanceof HTMLElement && child.hasAttribute('data-koi-draggable') && !child.hasAttribute('data-koi-dragging'),
+  )
+}
+
+/** Works out which dock is under the pointer and where the item would land in it. */
+function locate(docks: Map<string, DockRegistration>, item: Pick<DragState, 'type' | 'fromDock'>, x: number, y: number) {
+  for (const [dockId, dock] of docks) {
+    const box = dock.element.getBoundingClientRect()
+    if (x < box.left || x > box.right || y < box.top || y > box.bottom) continue
+
+    const items = itemsOf(dock.element)
+    const count = items.length + (item.fromDock === dockId ? 1 : 0)
+    const accepted = canDrop(dock, { type: item.type, fromDock: item.fromDock, toDock: dockId, count })
+    const middles = items.map((element) => {
+      const rect = element.getBoundingClientRect()
+      return rect.top + rect.height / 2
+    })
+    return {
+      hoverDock: { id: dockId, accepted },
+      target: accepted ? { dockId, index: insertionIndex(middles, y) } : undefined,
+    }
+  }
+  return {}
+}
+
+/**
+ * Holds the drag in progress. The app owns the data: when a drop is accepted, `onMove` says what moved
+ * where, and the app updates its own lists (moveItem does that for simple lists).
+ */
+export function DragDropProvider({ onMove, children }: { onMove: (move: Move) => void; children: ReactNode }) {
+  const [drag, setDrag] = useState<DragState>()
+  const docks = useRef(new Map<string, DockRegistration>())
+  const onMoveRef = useRef(onMove)
+  onMoveRef.current = onMove
+
+  const registerDock = (id: string, registration: DockRegistration) => {
+    docks.current.set(id, registration)
+    return () => {
+      docks.current.delete(id)
+    }
+  }
+
+  const press: DragContext['press'] = (event, item) => {
+    if (event.button !== 0) return
+    const rect = (event.currentTarget as HTMLElement).closest<HTMLElement>('[data-koi-draggable]')!.getBoundingClientRect()
+    const start = { x: event.clientX, y: event.clientY }
+    let current: DragState | undefined
+
+    const move = (pointer: PointerEvent) => {
+      if (!current && Math.hypot(pointer.clientX - start.x, pointer.clientY - start.y) < DRAG_THRESHOLD) return
+      current = {
+        ...item,
+        x: pointer.clientX,
+        y: pointer.clientY,
+        width: rect.width,
+        height: rect.height,
+        offsetX: start.x - rect.left,
+        offsetY: start.y - rect.top,
+        ...locate(docks.current, item, pointer.clientX, pointer.clientY),
+      }
+      setDrag(current)
+    }
+
+    const end = () => {
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', up)
+      window.removeEventListener('pointercancel', cancel)
+      window.removeEventListener('keydown', escape)
+      setDrag(undefined)
+    }
+    const up = () => {
+      if (current?.target) {
+        onMoveRef.current({ ...item, toDock: current.target.dockId, index: current.target.index })
+      }
+      end()
+    }
+    const cancel = () => end()
+    const escape = (keyEvent: KeyboardEvent) => keyEvent.key === 'Escape' && end()
+
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', up)
+    window.addEventListener('pointercancel', cancel)
+    window.addEventListener('keydown', escape)
+  }
+
+  return <DragContext value={{ drag, registerDock, press }}>{children}</DragContext>
+}

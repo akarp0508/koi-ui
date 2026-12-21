@@ -3,6 +3,7 @@ import { AppShell, NavGroup, NavItem, ThemePicker, useTheme } from '../src'
 import { BaseElements } from './pages/BaseElements'
 import { ButtonPage } from './pages/ButtonPage'
 import { DataPage } from './pages/DataPage'
+import { DragDropPage } from './pages/DragDropPage'
 import { FormPage } from './pages/FormPage'
 import { LogoPage } from './pages/LogoPage'
 import { ModalPage } from './pages/ModalPage'
@@ -16,7 +17,7 @@ export type ThemeState = ReturnType<typeof useTheme>
 /** The gallery's pages, in menu order. Add a component here to get a menu entry. */
 const GROUPS = [
   { title: 'Foundations', pages: [['tokens', 'Tokens'], ['base', 'Base elements']] },
-  { title: 'Components', pages: [['button', 'Button'], ['form', 'Form pieces'], ['data', 'Data display'], ['logo', 'Logo and Brand'], ['modal', 'Modal'], ['theme-picker', 'Theme picker'], ['shell', 'App shell']] },
+  { title: 'Components', pages: [['button', 'Button'], ['form', 'Form pieces'], ['data', 'Data display'], ['drag', 'Drag and drop'], ['logo', 'Logo and Brand'], ['modal', 'Modal'], ['theme-picker', 'Theme picker'], ['shell', 'App shell']] },
 ]
 
 /** The URL hash picks the page: #/tokens, #/modal, ... (#/demo is the example app inside the shell page). */
@@ -54,6 +55,7 @@ export function App() {
       {route === 'button' && <ButtonPage />}
       {route === 'form' && <FormPage />}
       {route === 'data' && <DataPage />}
+      {route === 'drag' && <DragDropPage />}
       {route === 'logo' && <LogoPage />}
       {route === 'modal' && <ModalPage />}
       {route === 'theme-picker' && <ThemePickerPage themeState={themeState} />}

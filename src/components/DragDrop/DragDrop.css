@@ -1,0 +1,70 @@
+.koi-dock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 4rem;
+  padding: var(--space-2);
+  border: var(--border-width) dashed transparent;
+  border-radius: var(--radius-m);
+}
+
+/* While something is dragged over the dock */
+.koi-dock[data-dock-state='accepting'] {
+  border-color: var(--accent);
+}
+
+.koi-dock[data-dock-state='refusing'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.koi-draggable {
+  /* Without a handle the whole item starts the drag, so the browser must not scroll from it */
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.koi-draggable-handle {
+  touch-action: auto;
+  cursor: auto;
+}
+
+/* Hidden while its slot shows where it will land... */
+.koi-draggable[data-koi-dragging]:not([data-ghost]) {
+  display: none;
+}
+
+/* ...and a dashed outline in its old place when there is no valid target */
+.koi-draggable[data-ghost] > * {
+  visibility: hidden;
+}
+
+.koi-draggable[data-ghost] {
+  border: var(--border-width) dashed var(--border);
+  border-radius: var(--radius-m);
+}
+
+.koi-slot {
+  border: 2px dashed var(--accent);
+  border-radius: var(--radius-m);
+}
+
+.koi-drag-copy {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  transform: rotate(2deg);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 30%);
+  border-radius: var(--radius-m);
+}
+
+.koi-drag-handle {
+  display: inline-block;
+  padding: 0 var(--space-1);
+  color: var(--muted);
+  cursor: grab;
+  /* Only the handle blocks scrolling, so the rest of a card still scrolls the page on a phone */
+  touch-action: none;
+  user-select: none;
+}
