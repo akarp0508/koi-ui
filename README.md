@@ -1,4 +1,4 @@
-# koiui
+# koi-ui
 
 A React component library and style for my apps (koifolio, KoiCenter and others), so they share one look. Theming comes from the [koibranding](../../Branding/koibranding) palette and logo.
 
@@ -13,22 +13,22 @@ npm run gallery
 
 The gallery has a page per component, a theme picker and a phone-width view.
 
-## Using koiui in an app
+## Using koi-ui in an app
 
 The repo is private, so the machine needs access to it over SSH (a GitHub SSH key). The app needs `react` and `react-dom` (19+); Vite and Tauri apps already have them.
 
 **1. Install from git** (replace `<owner>` with the GitHub account that owns the repo):
 
 ```
-npm install git+ssh://git@github.com/<owner>/koiui.git
+npm install git+ssh://git@github.com/<owner>/koi-ui.git
 ```
 
-npm clones the repo and builds the library on install. To pin a version, add a tag or commit: `...koiui.git#v0.1.0`.
+npm clones the repo and builds the library on install. To pin a version, add a tag or commit: `...koi-ui.git#v0.1.0`.
 
 **2. Load the styles once**, at the top of the app's entry file (`main.tsx`):
 
 ```tsx
-import 'koiui/style.css'
+import 'koi-ui/style.css'
 ```
 
 If TypeScript says it can't find types for that import, add `"types": ["vite/client"]` to the app's `tsconfig`.
@@ -36,7 +36,7 @@ If TypeScript says it can't find types for that import, add `"types": ["vite/cli
 **3. Use the components**
 
 ```tsx
-import { AppShell, NavItem, Button, useTheme, ThemePicker } from 'koiui'
+import { AppShell, NavItem, Button, useTheme, ThemePicker } from 'koi-ui'
 
 export function App() {
   const { theme, themes, setTheme } = useTheme()
@@ -54,15 +54,15 @@ export function App() {
 
 Light, dark and system themes work out of the box. Extra themes are a CSS block plus a name: see `src/themes/ocean.css`.
 
-**Getting a newer version:** `npm update koiui` in the app (the lockfile pins the exact commit it installed).
+**Getting a newer version:** `npm update koi-ui` in the app (the lockfile pins the exact commit it installed).
 
-### While developing koiui and an app together
+### While developing koi-ui and an app together
 
 Install from the local folder instead, so you don't commit and push for every change:
 
 ```
-npm install ../koiui          # in the app
-npm run dev:lib               # in koiui: rebuilds on every save
+npm install ../koi-ui          # in the app
+npm run dev:lib               # in koi-ui: rebuilds on every save
 ```
 
 Vite sometimes needs a restart after the linked package changes. Switch back to the git install before committing the app's `package.json`.

@@ -7,7 +7,7 @@
 - **Repo layout:**
 
   ```
-  koiui/
+  koi-ui/
   ├─ src/
   │  ├─ tokens/        tokens.css, useTheme
   │  ├─ base/          base.css (reset and plain elements)

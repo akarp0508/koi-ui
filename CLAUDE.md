@@ -6,7 +6,7 @@ Planning phase: the work is markdown in `docs/planning/`. Don't write code until
 
 ## What it is
 
-koiui is a React + TypeScript component library and style used by several apps. See `README.md` and `docs/planning/`.
+koi-ui is a React + TypeScript component library and style used by several apps. See `README.md` and `docs/planning/`.
 
 ## Conventions
 

@@ -4,7 +4,7 @@ import { THEMES } from '../themes'
 /** 'system' follows the OS; the rest are names that match a `data-theme` block in CSS. */
 export type Theme = string
 
-const KEY = 'koiui.theme'
+const KEY = 'koi-ui.theme'
 const BASIC_THEMES = ['system', 'light', 'dark']
 
 /** The saved choice, or 'system' when nothing (or a theme that is no longer available) is saved. */

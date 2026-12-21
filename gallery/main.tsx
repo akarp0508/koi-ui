@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client'
-import '../src/koiui.css'
+import '../src/koi-ui.css'
 import './gallery.css'
 import { App } from './App'
 

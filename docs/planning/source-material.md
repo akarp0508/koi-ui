@@ -24,4 +24,4 @@ The first Tauri app, which already copied the above. Parts to move into the libr
 - `components/ConfirmFolder.tsx`: the confirmation popup; its generic version is a Modal with a title, text and two buttons.
 - `components/SubappIcon.tsx`: a one-colour SVG icon drawn in the text colour with a CSS mask, which is a useful pattern for themed icons.
 
-After the library has these, KoiCenter's app should import them from koiui instead of keeping its own copies.
+After the library has these, KoiCenter's app should import them from koi-ui instead of keeping its own copies.

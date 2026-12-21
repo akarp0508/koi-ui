@@ -5,7 +5,7 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   build: {
-    lib: { entry: 'src/lib.ts', formats: ['es'], fileName: 'index', cssFileName: 'koiui' },
+    lib: { entry: 'src/lib.ts', formats: ['es'], fileName: 'index', cssFileName: 'koi-ui' },
     rollupOptions: { external: ['react', 'react-dom', 'react/jsx-runtime'] },
   },
 })

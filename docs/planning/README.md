@@ -7,7 +7,7 @@ Status labels used in these docs:
 
 | File | Contents |
 |---|---|
-| [vision.md](vision.md) | What koiui is for, who uses it, how it fits with the other repos |
+| [vision.md](vision.md) | What koi-ui is for, who uses it, how it fits with the other repos |
 | [design-tokens.md](design-tokens.md) | Colours, spacing, type and the light/dark/system themes |
 | [components.md](components.md) | The components and layouts, in the order to build them |
 | [architecture.md](architecture.md) | Repo layout, tooling, previewing, how apps consume the library |

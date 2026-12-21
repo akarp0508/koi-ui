@@ -13,7 +13,7 @@ test('nothing saved means system', () => {
 })
 
 test('an unknown saved value means system', () => {
-  localStorage.setItem('koiui.theme', 'purple')
+  localStorage.setItem('koi-ui.theme', 'purple')
   expect(readStoredTheme(AVAILABLE)).toBe('system')
 })
 

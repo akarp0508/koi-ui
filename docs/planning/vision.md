@@ -2,7 +2,7 @@
 
 ## Agreed
 
-- koiui is its own repo: a React + TypeScript component library and style.
+- koi-ui is its own repo: a React + TypeScript component library and style.
 - The apps that use it (koifolio's web UI, KoiCenter's apps such as a kanban board and dashboards, later others) should look and feel alike.
 - The look follows koifolio's: sidebar plus content, calm and minimal, one accent colour, light and dark. The palette and logo come from the koibranding repo.
 - The library is for the owner's own apps first. It is open source, so others may use or extend it.

@@ -39,9 +39,9 @@ export function App() {
   if (route === 'demo-drawer') return <ShellDemo themeState={themeState} phoneNav="drawer" />
 
   return (
-    // The gallery is built with koiui's own shell
+    // The gallery is built with koi-ui's own shell
     <AppShell
-      name="koiui"
+      name="koi-ui"
       nav={GROUPS.map((group) => (
         <NavGroup key={group.title} title={group.title}>
           {group.pages.map(([id, label]) => (
