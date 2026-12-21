@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useId, useRef, type ReactNode } from 'react'
 
 type ModalProps = {
   open: boolean
@@ -7,12 +7,16 @@ type ModalProps = {
   onClose: () => void
   /** Text for the close button, so the app controls the language. */
   closeLabel?: string
+  /** Replaces the default Close button, e.g. Cancel plus a confirm Button. Call onClose yourself where needed. */
+  actions?: ReactNode
   children: ReactNode
 }
 
 /** A popup built on the native <dialog>, which gives focus handling and Escape for free. */
-export function Modal({ open, title, onClose, closeLabel = 'Close', children }: ModalProps) {
+export function Modal({ open, title, onClose, closeLabel = 'Close', actions, children }: ModalProps) {
   const dialog = useRef<HTMLDialogElement>(null)
+  // Generated, so two modals on one page never share an id
+  const titleId = useId()
 
   useEffect(() => {
     const element = dialog.current
@@ -25,16 +29,14 @@ export function Modal({ open, title, onClose, closeLabel = 'Close', children }: 
     <dialog
       ref={dialog}
       className="koi-modal"
-      aria-labelledby="koi-modal-title"
+      aria-labelledby={titleId}
       onClose={onClose}
       // A click on the dialog itself (not its content) is a click on the backdrop
       onClick={(event) => event.target === dialog.current && onClose()}
     >
-      <h2 id="koi-modal-title">{title}</h2>
+      <h2 id={titleId}>{title}</h2>
       {children}
-      <div className="koi-modal-actions">
-        <button onClick={onClose}>{closeLabel}</button>
-      </div>
+      <div className="koi-modal-actions">{actions ?? <button onClick={onClose}>{closeLabel}</button>}</div>
     </dialog>
   )
 }
