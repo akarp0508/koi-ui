@@ -1,7 +1,7 @@
 import { Example, Page } from '../Page'
 
 const COLOURS = [
-  'bg', 'surface', 'border', 'text', 'muted', 'accent', 'on-accent', 'brand', 'brand-bg',
+  'bg', 'surface', 'border', 'text', 'muted', 'accent', 'on-accent', 'brand', 'brand-outline',
   'danger', 'on-danger', 'warning', 'gain', 'loss',
 ]
 const SPACES = [1, 2, 3, 4, 5, 6]

@@ -42,7 +42,7 @@
   --text: #111318;
   --muted: #5e5a50;
   --brand: #c6f432; /* the logo colour: lime in every theme */
-  --brand-bg: #111318; /* the box behind the logo, so lime always sits on a dark ground */
+  --brand-outline: #111318; /* thin outline around the logo so lime reads on paper */
   --accent: #111318;
   --on-accent: #c6f432;
   --danger: #b83a0b;

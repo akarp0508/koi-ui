@@ -13,7 +13,7 @@ Palette and theme behaviour come from the koibranding repo and koifolio's `index
 | orange | `#FF5A1F` |
 | paper | `#F4EFE6` |
 
-Semantic colours (dark is the default look, light darkens lime and orange for text because they can't be read on paper; `--brand` and `--brand-bg` are the logo and the dark box it sits in):
+Semantic colours (dark is the default look, light darkens lime and orange for text because they can't be read on paper; `--brand` and `--brand-outline` are the logo and its thin outline):
 
 | Token | Dark | Light |
 |---|---|---|
@@ -23,7 +23,7 @@ Semantic colours (dark is the default look, light darkens lime and orange for te
 | `--text` | `#F4EFE6` | `#111318` |
 | `--muted` | `#A8A79F` | `#5E5A50` |
 | `--brand` | `#C6F432` | `#C6F432` |
-| `--brand-bg` | `#111318` | `#111318` |
+| `--brand-outline` | `#111318` | `#111318` |
 | `--accent` | `#C6F432` | `#111318` |
 | `--on-accent` | `#111318` | `#C6F432` |
 | `--danger` | `#FF5A1F` | `#B83A0B` |
