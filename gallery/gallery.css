@@ -1,0 +1,73 @@
+/* Layout of the gallery page itself. Not part of the library. */
+
+.gallery {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4);
+}
+
+.gallery-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border-bottom: var(--border-width) solid var(--border);
+}
+
+.gallery section {
+  margin-top: var(--space-6);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: var(--space-3);
+}
+
+.swatch {
+  overflow: hidden;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-m);
+  font-size: var(--font-s);
+}
+
+.swatch div {
+  height: 3rem;
+}
+
+.swatch p {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.spacing-bar {
+  height: 0.75rem;
+  background: var(--accent);
+  border-radius: var(--radius-pill);
+}
+
+.narrow {
+  max-width: 24rem;
+  padding: var(--space-3);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-m);
+}
+
+/* Inputs have their own default width, so stretch them to fill the box evenly */
+.narrow input:not([type='checkbox']),
+.narrow select,
+.narrow textarea {
+  width: 100%;
+}

@@ -1,0 +1,163 @@
+.koi-shell {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  min-height: 100vh;
+}
+
+.koi-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-5) var(--space-4);
+  background: var(--surface);
+  border-right: var(--border-width) solid var(--border);
+}
+
+.koi-sidebar .koi-brand {
+  margin-bottom: var(--space-5);
+  padding: 0 0.6rem;
+}
+
+.koi-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.koi-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.koi-nav-title {
+  margin-bottom: var(--space-1);
+  padding: 0 var(--space-3);
+  color: var(--muted);
+  font-size: var(--font-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.koi-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.6rem var(--space-3);
+  color: inherit;
+  font-size: 1.05rem;
+  text-decoration: none;
+  border-radius: var(--radius-s);
+}
+
+.koi-nav-icon {
+  display: inline-flex;
+  width: 1.25rem;
+  height: 1.25rem;
+  justify-content: center;
+}
+
+.koi-nav-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.koi-nav-item:hover {
+  background: var(--border);
+}
+
+.koi-nav-item[aria-current='page'] {
+  background: color-mix(in srgb, var(--brand) 25%, transparent);
+  font-weight: 600;
+}
+
+/* A short rounded bar inside the pill, so no edge is sharp */
+.koi-nav-item[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  left: 0.3rem;
+  width: 3px;
+  background: var(--brand);
+  border-radius: var(--radius-pill);
+}
+
+.koi-settings-button {
+  margin-top: auto;
+  text-align: left;
+  border-color: transparent;
+}
+
+.koi-content {
+  min-width: 0;
+  padding: var(--space-5) var(--space-6);
+}
+
+/* Phone: brand and settings in a top bar, navigation fixed along the bottom */
+@media (max-width: 640px) {
+  .koi-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    padding-bottom: 3.5rem;
+  }
+
+  .koi-sidebar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-2) var(--space-3);
+    border-right: none;
+    border-bottom: var(--border-width) solid var(--border);
+  }
+
+  .koi-sidebar .koi-brand {
+    margin: 0;
+  }
+
+  .koi-sidebar .koi-brand svg {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .koi-settings-button {
+    margin: 0;
+  }
+
+  .koi-nav-title,
+  .koi-nav-item::before {
+    display: none;
+  }
+
+  .koi-nav-group {
+    flex-direction: row;
+    flex: 1;
+  }
+
+  .koi-nav {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: var(--space-2);
+    background: var(--surface);
+    border-top: var(--border-width) solid var(--border);
+  }
+
+  .koi-nav-item {
+    flex: 1;
+    flex-direction: column;
+    gap: 0;
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--font-xs);
+    text-align: center;
+  }
+
+  .koi-content {
+    padding: var(--space-4);
+  }
+}

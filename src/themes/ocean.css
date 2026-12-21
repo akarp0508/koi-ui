@@ -1,0 +1,21 @@
+/* Example custom theme. A theme sets the colour tokens only (see tokens.css for the list)
+   and says in color-scheme whether native controls should look light or dark.
+   To add one: copy this file, change the name and colours, import it in koiui.css
+   and add the name to THEMES in index.ts. */
+:root[data-theme='ocean'] {
+  color-scheme: dark;
+  --bg: #0b1d2a;
+  --surface: #112838;
+  --border: #1f3b4f;
+  --text: #e6f1f7;
+  --muted: #9db4c3;
+  --brand: #4cc9f0;
+  --brand-bg: #0b1d2a;
+  --accent: #4cc9f0;
+  --on-accent: #0b1d2a;
+  --danger: #ff7a59;
+  --on-danger: #0b1d2a;
+  --warning: #fbbf24;
+  --gain: #5eead4;
+  --loss: #ff7a59;
+}

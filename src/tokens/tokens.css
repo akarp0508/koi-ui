@@ -1,0 +1,87 @@
+/* Colours are from koibranding: ink #111318, lime #c6f432, orange #ff5a1f, paper #f4efe6.
+   Lime and orange can't be read on paper, so light mode darkens them for text and fills with ink.
+   No data-theme means "system": the OS setting decides. */
+
+:root {
+  /* Scale tokens, taken from the values koifolio already uses */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  --radius-s: 6px; /* buttons, inputs */
+  --radius-m: 10px; /* cards, panels, popups */
+  --radius-pill: 999px;
+
+  --font-xs: 0.8rem;
+  --font-s: 0.87rem;
+  --font-m: 1rem;
+  --font-l: 1.15rem;
+  --font-xl: 1.5rem;
+
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --border-width: 1px;
+
+  color-scheme: light dark;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+
+  /* Light colours are the default; dark overrides below */
+  --bg: #f4efe6;
+  --surface: #fbf8f2;
+  --border: #ddd5c6;
+  --text: #111318;
+  --muted: #5e5a50;
+  --brand: #c6f432; /* the logo colour: lime in every theme */
+  --brand-bg: #111318; /* the box behind the logo, so lime always sits on a dark ground */
+  --accent: #111318;
+  --on-accent: #c6f432;
+  --danger: #b83a0b;
+  --on-danger: #fbf8f2;
+  --warning: #8a5a00;
+  --gain: #4b7000;
+  --loss: #b83a0b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #111318;
+    --surface: #1a1d24;
+    --border: #2e323c;
+    --text: #f4efe6;
+    --muted: #a8a79f;
+    --brand: #c6f432;
+    --accent: #c6f432;
+    --on-accent: #111318;
+    --danger: #ff5a1f;
+    --on-danger: #111318;
+    --warning: #fbbf24;
+    --gain: #c6f432;
+    --loss: #ff5a1f;
+  }
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #111318;
+  --surface: #1a1d24;
+  --border: #2e323c;
+  --text: #f4efe6;
+  --muted: #a8a79f;
+  --brand: #c6f432;
+  --accent: #c6f432;
+  --on-accent: #111318;
+  --danger: #ff5a1f;
+  --on-danger: #111318;
+  --warning: #fbbf24;
+  --gain: #c6f432;
+  --loss: #ff5a1f;
+}
