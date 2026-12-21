@@ -1,0 +1,49 @@
+.koi-button-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.koi-button-primary:hover:not(:disabled) {
+  background: var(--accent);
+  filter: brightness(1.08);
+}
+
+.koi-button-danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: var(--on-danger);
+}
+
+.koi-button-danger:hover:not(:disabled) {
+  background: var(--danger);
+  filter: brightness(1.08);
+}
+
+.koi-button-link {
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--muted);
+  text-decoration: underline;
+}
+
+.koi-button-link:hover {
+  background: none;
+  color: var(--text);
+}
+
+.koi-button-icon {
+  padding: 0.1rem 0.45rem;
+  border-color: transparent;
+  color: var(--muted);
+}
+
+.koi-button-icon:hover {
+  color: var(--text);
+}
+
+.koi-button-small {
+  padding: 0.2rem 0.55rem;
+  font-size: var(--font-s);
+}

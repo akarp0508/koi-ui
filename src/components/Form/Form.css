@@ -1,0 +1,61 @@
+.koi-field {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  margin-bottom: var(--space-4);
+}
+
+.koi-field > label {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--muted);
+  font-size: var(--font-s);
+}
+
+.koi-field input,
+.koi-field select,
+.koi-field textarea {
+  width: 100%;
+}
+
+.koi-field [aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.koi-field-hint {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--muted);
+  font-size: var(--font-s);
+}
+
+.koi-field-error {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--danger);
+  font-size: var(--font-s);
+}
+
+.koi-field-row {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.koi-check {
+  margin-bottom: var(--space-3);
+}
+
+.koi-check label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.koi-check input {
+  margin-top: 0.3rem;
+}
+
+/* The hint lines up with the label text, not with the box */
+.koi-check .koi-field-hint {
+  margin-left: 1.5rem;
+}
