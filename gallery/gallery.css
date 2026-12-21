@@ -1,26 +1,44 @@
 /* Layout of the gallery page itself. Not part of the library. */
 
-.gallery {
+.page {
   max-width: 60rem;
-  margin: 0 auto;
-  padding: var(--space-5) var(--space-4);
 }
 
-.gallery-bar {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  background: var(--surface);
-  border-bottom: var(--border-width) solid var(--border);
+.page-intro {
+  color: var(--muted);
 }
 
-.gallery section {
+.page section {
   margin-top: var(--space-6);
+}
+
+.example {
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-m);
+}
+
+.code {
+  margin: var(--space-2) 0 0;
+  padding: var(--space-3);
+  overflow-x: auto;
+  background: var(--surface);
+  border-radius: var(--radius-s);
+  font-size: var(--font-s);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: var(--font-s);
+}
+
+.shell-frame {
+  display: block;
+  max-width: 100%;
+  height: 32rem;
+  background: var(--bg);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-s);
 }
 
 .swatches {
@@ -70,4 +88,8 @@
 .narrow select,
 .narrow textarea {
   width: 100%;
+}
+
+button[aria-pressed='true'] {
+  background: var(--border);
 }
