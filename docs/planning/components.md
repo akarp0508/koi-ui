@@ -1,16 +1,23 @@
 # Components
 
-Everything here is **Proposed**: the order and the list are a starting suggestion. Agree the look of each piece (a short description or an ASCII mockup) with the owner before building it.
+Each piece was agreed with the owner (look first, then built, then tested in the gallery) before it was marked **Built**. What is not built yet is **Proposed**.
 
-## Order
+## Built
 
-1. **Tokens and themes**: the CSS variables above, the system/light/dark switching and a `useTheme` hook (the small hook koifolio and KoiCenter already use).
-2. **Base styles**: reset, body, headings, links, and the plain elements (buttons, inputs, textareas, selects, tables), so even unstyled markup matches the theme.
-3. **Button** (default, primary, danger, link, icon), **Modal/Popup** (the confirmation popup style), **Logo**.
-4. **App shell**: sidebar with brand, navigation items, a footer area, and the content area. Desktop first (always-visible sidebar), then a phone layout (bottom bar).
-5. **Form pieces**: text input, select/combobox, checkbox, a labelled field.
-6. **Data display**: stat tile (a big number with a label and a change indicator), table (sortable), a thin wrapper around a chart library with the theme palette.
-7. **Drag and drop**: a *floating component* (a container that holds other components and can be picked up) and a *dock* (a bucket that accepts them, with limits on type and count). A kanban board is built from these; the library offers the primitives, not the board screen. Touch dragging must work on a phone.
+Run `npm run gallery` to see each one on its own page.
+
+1. **Tokens and themes**: colours, spacing, radius, type; light, dark and system; custom themes (`src/themes/`, `ocean` is the example); `useTheme`.
+2. **Base styles**: reset and the plain elements.
+3. **Button** (default, primary, danger, link, icon; small size), **Modal** (title, content, optional actions that replace the Close button), **Logo** and **Brand** (the koi with a thin outline, plus the app name).
+4. **App shell**: sidebar with brand, grouped navigation (`NavGroup`, `NavItem` with optional icons), settings popup with a theme picker (`ThemePicker`); stays in view while the content scrolls. Phone: top bar plus bottom bar, or optionally a hamburger drawer (`phoneNav="drawer"`).
+5. **Form pieces**: `Field` (label, hint, error), `FieldRow`, `Input`, `Select`, `Textarea`, `Checkbox`.
+6. **Data display**: `StatTile` and `StatTiles` (number and change chip with independent tones), `Chip`, sortable `Table`.
+7. **Drag and drop**: `DragDropProvider`, `Dock` (accepts by type, maximum count, reordering), `Draggable` and `DragHandle`. Mouse and touch through pointer events, auto-scroll near the edges, keyboard dragging with screen reader announcements. The library offers the primitives; the board screen is the app's.
+
+## Proposed (not built)
+
+- A thin chart wrapper with the theme palette (waits for the chart library choice).
+- Toast, empty state, confirm popup.
 
 ## Rules for every component
 
@@ -24,5 +31,5 @@ Everything here is **Proposed**: the order and the list are a starting suggestio
 
 - Which chart library (koifolio uses Recharts).
 - A toast/notification style.
-- Icon set, and whether apps supply their own icons.
-- How components get translated text (the library should take strings from the app, not hold language itself).
+- Icon set. For now apps pass their own icons (`NavItem` takes an `icon`).
+- Text is passed in by the app through props with English defaults (labels, announcements), so the library holds no language.
