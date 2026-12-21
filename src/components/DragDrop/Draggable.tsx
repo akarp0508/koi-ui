@@ -46,12 +46,29 @@ export function Draggable({ id, type, dock, handle, children }: DraggableProps) 
   )
 }
 
-/** The grip that picks up its Draggable. Needs `handle` on the Draggable. */
-export function DragHandle({ label = 'Drag' }: { label?: string }) {
+type DragHandleProps = {
+  /** Size of the grip as any CSS length, e.g. '2rem'. It sets the font size, so the default dots and your own icon both scale. */
+  size?: string
+  /** Replaces the default dots with your own icon or text. */
+  children?: ReactNode
+  /** Place it anywhere in the item with your own class or style, e.g. position: absolute; top: 0; right: 0. */
+  className?: string
+  style?: React.CSSProperties
+  label?: string
+}
+
+/** The grip that picks up its Draggable. Put it anywhere inside the item; the Draggable needs `handle`. */
+export function DragHandle({ size = '1.25rem', children = '⠿', className, style, label = 'Drag' }: DragHandleProps) {
   const onPress = useContext(HandleContext)
   return (
-    <span className="koi-drag-handle" role="img" aria-label={label} onPointerDown={onPress}>
-      ⠿
+    <span
+      className={['koi-drag-handle', className].filter(Boolean).join(' ')}
+      style={{ fontSize: size, ...style }}
+      role="img"
+      aria-label={label}
+      onPointerDown={onPress}
+    >
+      {children}
     </span>
   )
 }

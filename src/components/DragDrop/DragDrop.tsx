@@ -4,6 +4,9 @@ import { canDrop, insertionIndex, type DockRules, type Move } from './dragRules'
 /** How far (px) the pointer must travel before a press becomes a drag, so plain clicks still work. */
 const DRAG_THRESHOLD = 4
 
+/** How far (px) outside a dock's edge still counts as over it, so gaps between docks are not dead zones. */
+const DOCK_REACH = 24
+
 export type DragState = {
   id: string
   type: string
@@ -44,25 +47,34 @@ function itemsOf(dock: HTMLElement) {
   )
 }
 
+/** The dock under the pointer: one that contains it, otherwise the nearest within DOCK_REACH. */
+function dockAt(docks: Map<string, DockRegistration>, x: number, y: number) {
+  let best: { id: string; dock: DockRegistration; distance: number } | undefined
+  for (const [id, dock] of docks) {
+    const box = dock.element.getBoundingClientRect()
+    // Distance from the pointer to the box; 0 when the pointer is inside it
+    const distance = Math.hypot(Math.max(box.left - x, 0, x - box.right), Math.max(box.top - y, 0, y - box.bottom))
+    if (distance <= DOCK_REACH && (!best || distance < best.distance)) best = { id, dock, distance }
+  }
+  return best
+}
+
 /** Works out which dock is under the pointer and where the item would land in it. */
 function locate(docks: Map<string, DockRegistration>, item: Pick<DragState, 'type' | 'fromDock'>, x: number, y: number) {
-  for (const [dockId, dock] of docks) {
-    const box = dock.element.getBoundingClientRect()
-    if (x < box.left || x > box.right || y < box.top || y > box.bottom) continue
+  const found = dockAt(docks, x, y)
+  if (!found) return {}
 
-    const items = itemsOf(dock.element)
-    const count = items.length + (item.fromDock === dockId ? 1 : 0)
-    const accepted = canDrop(dock, { type: item.type, fromDock: item.fromDock, toDock: dockId, count })
-    const middles = items.map((element) => {
-      const rect = element.getBoundingClientRect()
-      return rect.top + rect.height / 2
-    })
-    return {
-      hoverDock: { id: dockId, accepted },
-      target: accepted ? { dockId, index: insertionIndex(middles, y) } : undefined,
-    }
+  const items = itemsOf(found.dock.element)
+  const count = items.length + (item.fromDock === found.id ? 1 : 0)
+  const accepted = canDrop(found.dock, { type: item.type, fromDock: item.fromDock, toDock: found.id, count })
+  const middles = items.map((element) => {
+    const rect = element.getBoundingClientRect()
+    return rect.top + rect.height / 2
+  })
+  return {
+    hoverDock: { id: found.id, accepted },
+    target: accepted ? { dockId: found.id, index: insertionIndex(middles, y) } : undefined,
   }
-  return {}
 }
 
 /**

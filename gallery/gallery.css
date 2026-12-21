@@ -118,3 +118,14 @@ button[aria-pressed='true'] {
 .board-card small {
   color: var(--muted);
 }
+
+/* Each column fills the board's height and its dock fills the column, so the whole column is a target */
+.board-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.board-dock {
+  flex: 1;
+  min-height: 16rem;
+}

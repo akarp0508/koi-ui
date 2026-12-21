@@ -40,20 +40,20 @@ export function DragDropPage() {
       >
         <label className="row" style={{ marginBottom: 'var(--space-3)' }}>
           <input type="checkbox" checked={handle} onChange={(event) => setHandle(event.target.checked)} />
-          Pick up by the handle only
+          Pick up by the handle only (here at the right end, size 1.75rem)
         </label>
         <DragDropProvider onMove={(move) => setLists(moveItem(lists, move, (card) => card.id))}>
           <div className="board">
             {COLUMNS.map((column) => (
-              <div key={column.id}>
+              <div key={column.id} className="board-column">
                 <h3>{column.title}</h3>
-                <Dock id={column.id} accepts={column.accepts} max={column.max}>
+                <Dock id={column.id} accepts={column.accepts} max={column.max} className="board-dock">
                   {lists[column.id].map((card) => (
                     <Draggable key={card.id} id={card.id} type={card.type} dock={column.id} handle={handle}>
                       <div className={`board-card board-card-${card.type}`}>
-                        {handle && <DragHandle />}
                         <span>{card.title}</span>
                         <small>{card.type}</small>
+                        {handle && <DragHandle size="1.75rem" />}
                       </div>
                     </Draggable>
                   ))}
