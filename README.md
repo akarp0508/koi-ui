@@ -2,10 +2,67 @@
 
 A React component library and style for my apps (koifolio, KoiCenter and others), so they share one look. Theming comes from the [koibranding](../../Branding/koibranding) palette and logo.
 
-> **Status:** early. Tokens, base styles and the gallery exist; run `npm install` then `npm run gallery`. See [docs/](docs/planning/README.md).
+> **Status:** early. Tokens, themes, base styles and several components exist; see the gallery. Plans: [docs/](docs/planning/README.md).
 
-## Ideas
+## Preview the components
 
-- One look across apps: the same tokens, components and layout rules.
-- Themes (light, dark, system) through CSS variables.
-- Built to be used from a Tauri + React app, on desktop and phone.
+```
+npm install
+npm run gallery
+```
+
+The gallery has a page per component, a theme picker and a phone-width view.
+
+## Using koiui in an app
+
+The repo is private, so the machine needs access to it over SSH (a GitHub SSH key). The app needs `react` and `react-dom` (19+); Vite and Tauri apps already have them.
+
+**1. Install from git** (replace `<owner>` with the GitHub account that owns the repo):
+
+```
+npm install git+ssh://git@github.com/<owner>/koiui.git
+```
+
+npm clones the repo and builds the library on install. To pin a version, add a tag or commit: `...koiui.git#v0.1.0`.
+
+**2. Load the styles once**, at the top of the app's entry file (`main.tsx`):
+
+```tsx
+import 'koiui/style.css'
+```
+
+If TypeScript says it can't find types for that import, add `"types": ["vite/client"]` to the app's `tsconfig`.
+
+**3. Use the components**
+
+```tsx
+import { AppShell, NavItem, Button, useTheme, ThemePicker } from 'koiui'
+
+export function App() {
+  const { theme, themes, setTheme } = useTheme()
+  return (
+    <AppShell
+      name="My app"
+      nav={<NavItem href="#/" active>Home</NavItem>}
+      settings={<ThemePicker theme={theme} themes={themes} onChange={setTheme} />}
+    >
+      <Button variant="primary">Save</Button>
+    </AppShell>
+  )
+}
+```
+
+Light, dark and system themes work out of the box. Extra themes are a CSS block plus a name: see `src/themes/ocean.css`.
+
+**Getting a newer version:** `npm update koiui` in the app (the lockfile pins the exact commit it installed).
+
+### While developing koiui and an app together
+
+Install from the local folder instead, so you don't commit and push for every change:
+
+```
+npm install ../koiui          # in the app
+npm run dev:lib               # in koiui: rebuilds on every save
+```
+
+Vite sometimes needs a restart after the linked package changes. Switch back to the git install before committing the app's `package.json`.
