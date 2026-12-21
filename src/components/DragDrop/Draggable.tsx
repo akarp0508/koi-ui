@@ -10,29 +10,43 @@ type DraggableProps = {
   type: string
   /** The dock the item is in now. */
   dock: string
+  /** Name a screen reader speaks while the item is moved with the keyboard, e.g. the card title. Defaults to the id. */
+  label?: string
   /** With a handle, only a DragHandle inside starts the drag; the rest of the item stays clickable and scrolls on touch. */
   handle?: boolean
   children: ReactNode
 }
 
 /** An item that can be picked up with a mouse or a finger and dropped on a Dock. */
-export function Draggable({ id, type, dock, handle, children }: DraggableProps) {
-  const { drag, press } = useDrag()
+export function Draggable({ id, type, dock, label = id, handle, children }: DraggableProps) {
+  const { drag, press, pickUp, instructionsId } = useDrag()
   const dragging = drag?.id === id
-  const onPress: React.PointerEventHandler = (event) => press(event, { id, type, fromDock: dock })
+  const item = { id, type, fromDock: dock, label }
+  const onPress: React.PointerEventHandler = (event) => press(event, item)
+  // Space or Enter on the focused item (not on something inside it) starts a keyboard drag
+  const onKeyDown: React.KeyboardEventHandler<HTMLDivElement> = (event) => {
+    if (event.target !== event.currentTarget || (event.key !== ' ' && event.key !== 'Enter') || drag) return
+    event.preventDefault()
+    pickUp(event.currentTarget, item, children)
+  }
 
   return (
     <HandleContext value={onPress}>
       <div
         className={['koi-draggable', handle && 'koi-draggable-handle'].filter(Boolean).join(' ')}
         data-koi-draggable=""
+        data-koi-id={id}
+        tabIndex={0}
+        aria-roledescription="draggable"
+        aria-describedby={instructionsId}
+        onKeyDown={onKeyDown}
         data-koi-dragging={dragging ? '' : undefined}
         data-ghost={dragging && !drag.target ? '' : undefined}
         onPointerDown={handle ? undefined : onPress}
       >
         {children}
       </div>
-      {dragging &&
+      {dragging && !drag.keyboard &&
         createPortal(
           <div
             className="koi-drag-copy"

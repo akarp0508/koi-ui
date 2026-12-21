@@ -55,9 +55,9 @@ export function DragDropPage() {
             {COLUMNS.map((column) => (
               <div key={column.id} className="board-column">
                 <h3>{column.title}</h3>
-                <Dock id={column.id} accepts={column.accepts} max={column.max} className="board-dock">
+                <Dock id={column.id} label={column.title} accepts={column.accepts} max={column.max} className="board-dock">
                   {lists[column.id].map((card) => (
-                    <Draggable key={card.id} id={card.id} type={card.type} dock={column.id} handle={handle}>
+                    <Draggable key={card.id} id={card.id} type={card.type} dock={column.id} label={card.title} handle={handle}>
                       <div className={`board-card board-card-${card.type}`}>
                         <span>{card.title}</span>
                         <small>{card.type}</small>
@@ -70,7 +70,7 @@ export function DragDropPage() {
             ))}
           </div>
         </DragDropProvider>
-        <p className="muted">Notes are refused by the middle dock, and it holds two cards at most. Press Escape to cancel a drag.</p>
+        <p className="muted">Notes are refused by the middle dock, and it holds two cards at most. Press Escape to cancel a drag. With the keyboard: Tab to a card, Space picks it up, arrows move it (left and right switch docks), Space drops, Escape cancels.</p>
       </Example>
 
       <Example title="Auto-scroll">

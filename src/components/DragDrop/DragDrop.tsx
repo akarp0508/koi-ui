@@ -1,6 +1,7 @@
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { scrollAt } from './autoScroll'
 import { canDrop, insertionIndex, type DockRules, type Move } from './dragRules'
+import { clampIndex, DEFAULT_INSTRUCTIONS, defaultAnnounce, neighbourDock, type KeyboardDragEvent } from './keyboardDrag'
 
 /** How far (px) the pointer must travel before a press becomes a drag, so plain clicks still work. */
 const DRAG_THRESHOLD = 4
@@ -23,14 +24,23 @@ export type DragState = {
   hoverDock?: { id: string; accepted: boolean }
   /** Where the item would land. Missing when there is no accepting dock under the pointer. */
   target?: { dockId: string; index: number }
+  /** Moved with the keyboard: there is no floating copy, and the slot shows the item itself. */
+  keyboard?: { preview: ReactNode }
 }
 
-type DockRegistration = DockRules & { element: HTMLElement }
+/** What a Draggable tells the provider about itself when it is picked up. */
+type PickedItem = { id: string; type: string; fromDock: string; label: string }
+
+type DockRegistration = DockRules & { element: HTMLElement; label: string }
 
 type DragContext = {
   drag?: DragState
   registerDock: (id: string, registration: DockRegistration) => () => void
-  press: (event: React.PointerEvent, item: { id: string; type: string; fromDock: string }) => void
+  press: (event: React.PointerEvent, item: PickedItem) => void
+  /** Starts moving an item with the keyboard. */
+  pickUp: (element: HTMLElement, item: PickedItem, preview: ReactNode) => void
+  /** Id of the hidden text that explains the keys, for aria-describedby. */
+  instructionsId: string
 }
 
 const DragContext = createContext<DragContext | undefined>(undefined)
@@ -82,8 +92,24 @@ function locate(docks: Map<string, DockRegistration>, item: Pick<DragState, 'typ
  * Holds the drag in progress. The app owns the data: when a drop is accepted, `onMove` says what moved
  * where, and the app updates its own lists (moveItem does that for simple lists).
  */
-export function DragDropProvider({ onMove, children }: { onMove: (move: Move) => void; children: ReactNode }) {
+export function DragDropProvider({
+  onMove,
+  announce = defaultAnnounce,
+  instructions = DEFAULT_INSTRUCTIONS,
+  children,
+}: {
+  onMove: (move: Move) => void
+  /** Builds the text a screen reader speaks during keyboard dragging. Give your own to reword or translate it. */
+  announce?: (event: KeyboardDragEvent) => string
+  /** The text that explains the keys. */
+  instructions?: string
+  children: ReactNode
+}) {
   const [drag, setDrag] = useState<DragState>()
+  const [message, setMessage] = useState('')
+  const instructionsId = useId()
+  const announceRef = useRef(announce)
+  announceRef.current = announce
   const docks = useRef(new Map<string, DockRegistration>())
   const onMoveRef = useRef(onMove)
   onMoveRef.current = onMove
@@ -98,6 +124,82 @@ export function DragDropProvider({ onMove, children }: { onMove: (move: Move) =>
     return () => {
       docks.current.delete(id)
     }
+  }
+
+  /** The docks in the order they appear on the page. */
+  const dockIdsInPageOrder = () =>
+    [...docks.current.entries()]
+      .sort(([, a], [, b]) => (a.element.compareDocumentPosition(b.element) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+      .map(([id]) => id)
+
+  const pickUp: DragContext['pickUp'] = (element, item, preview) => {
+    endDrag.current?.()
+    const rect = element.getBoundingClientRect()
+    const dock = docks.current.get(item.fromDock)
+    if (!dock) return
+
+    // Position in the dock, not counting the item itself
+    const siblings = [...dock.element.children].filter((child) => child.hasAttribute('data-koi-draggable'))
+    let target = { dockId: item.fromDock, index: siblings.indexOf(element) }
+
+    // Items in a dock besides the one being moved (it is not yet marked as dragging when this first runs)
+    const othersIn = (dockId: string) => itemsOf(docks.current.get(dockId)!.element).filter((element) => element.dataset.koiId !== item.id).length
+    const say = (kind: 'pickup' | 'move' | 'drop') =>
+      announceRef.current({
+        kind,
+        label: item.label,
+        dock: docks.current.get(target.dockId)!.label,
+        position: target.index + 1,
+        total: othersIn(target.dockId) + 1,
+      })
+    const show = () =>
+      setDrag({ ...item, x: 0, y: 0, width: rect.width, height: rect.height, offsetX: 0, offsetY: 0, target, keyboard: { preview } })
+
+    const finish = () => {
+      window.removeEventListener('keydown', onKey, true)
+      endDrag.current = undefined
+      setDrag(undefined)
+      // The item may have moved to another dock (a new element), so find it again by id
+      requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-koi-id="${CSS.escape(item.id)}"]`)?.focus())
+    }
+
+    const onKey = (event: KeyboardEvent) => {
+      const keys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ', 'Enter', 'Escape']
+      if (!keys.includes(event.key)) return
+      event.preventDefault()
+      event.stopPropagation()
+
+      if (event.key === 'Escape') {
+        setMessage(announceRef.current({ kind: 'cancel', label: item.label }))
+        return finish()
+      }
+      if (event.key === ' ' || event.key === 'Enter') {
+        setMessage(say('drop'))
+        const unchanged = target.dockId === item.fromDock && target.index === siblings.indexOf(element)
+        if (!unchanged) onMoveRef.current({ id: item.id, type: item.type, fromDock: item.fromDock, toDock: target.dockId, index: target.index })
+        return finish()
+      }
+
+      if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+        target = { ...target, index: clampIndex(target.index + (event.key === 'ArrowUp' ? -1 : 1), othersIn(target.dockId)) }
+      } else {
+        const next = neighbourDock(dockIdsInPageOrder(), target.dockId, event.key === 'ArrowLeft' ? -1 : 1, (dockId) => {
+          const candidate = docks.current.get(dockId)!
+          const count = othersIn(dockId) + (dockId === item.fromDock ? 1 : 0)
+          return canDrop(candidate, { type: item.type, fromDock: item.fromDock, toDock: dockId, count })
+        })
+        if (!next) return
+        target = { dockId: next, index: clampIndex(target.index, othersIn(next)) }
+      }
+      show()
+      setMessage(say('move'))
+    }
+
+    endDrag.current = finish
+    show()
+    setMessage(say('pickup'))
+    // Added on the next tick, so the Space that picked the item up is not read as the drop
+    setTimeout(() => endDrag.current === finish && window.addEventListener('keydown', onKey, true))
   }
 
   const press: DragContext['press'] = (event, item) => {
@@ -162,5 +264,11 @@ export function DragDropProvider({ onMove, children }: { onMove: (move: Move) =>
     window.addEventListener('keydown', escape)
   }
 
-  return <DragContext value={{ drag, registerDock, press }}>{children}</DragContext>
+  return (
+    <DragContext value={{ drag, registerDock, press, pickUp, instructionsId }}>
+      {children}
+      <span id={instructionsId} className="koi-visually-hidden">{instructions}</span>
+      <div className="koi-visually-hidden" role="status" aria-live="assertive">{message}</div>
+    </DragContext>
+  )
 }
