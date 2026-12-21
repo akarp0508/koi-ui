@@ -129,3 +129,9 @@ button[aria-pressed='true'] {
   flex: 1;
   min-height: 16rem;
 }
+
+/* A board in a box with its own scrollbar */
+.board-scroll {
+  max-height: 20rem;
+  overflow-y: auto;
+}

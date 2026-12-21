@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { scrollAt } from './autoScroll'
 import { canDrop, insertionIndex, type DockRules, type Move } from './dragRules'
 
 /** How far (px) the pointer must travel before a press becomes a drag, so plain clicks still work. */
@@ -105,23 +106,39 @@ export function DragDropProvider({ onMove, children }: { onMove: (move: Move) =>
     const rect = (event.currentTarget as HTMLElement).closest<HTMLElement>('[data-koi-draggable]')!.getBoundingClientRect()
     const start = { x: event.clientX, y: event.clientY }
     let current: DragState | undefined
+    let frame = 0
+
+    // Builds the drag state for a pointer position, including which dock it is over
+    const stateAt = (x: number, y: number): DragState => ({
+      ...item,
+      x,
+      y,
+      width: rect.width,
+      height: rect.height,
+      offsetX: start.x - rect.left,
+      offsetY: start.y - rect.top,
+      ...locate(docks.current, item, x, y),
+    })
+
+    // While the pointer rests near an edge, keep scrolling; the content moves, so re-check what is under it
+    const autoScroll = () => {
+      if (current && scrollAt(current.x, current.y)) {
+        current = stateAt(current.x, current.y)
+        setDrag(current)
+      }
+      frame = requestAnimationFrame(autoScroll)
+    }
 
     const move = (pointer: PointerEvent) => {
       if (!current && Math.hypot(pointer.clientX - start.x, pointer.clientY - start.y) < DRAG_THRESHOLD) return
-      current = {
-        ...item,
-        x: pointer.clientX,
-        y: pointer.clientY,
-        width: rect.width,
-        height: rect.height,
-        offsetX: start.x - rect.left,
-        offsetY: start.y - rect.top,
-        ...locate(docks.current, item, pointer.clientX, pointer.clientY),
-      }
+      const started = Boolean(current)
+      current = stateAt(pointer.clientX, pointer.clientY)
       setDrag(current)
+      if (!started) frame = requestAnimationFrame(autoScroll)
     }
 
     const end = () => {
+      cancelAnimationFrame(frame)
       window.removeEventListener('pointermove', move)
       window.removeEventListener('pointerup', up)
       window.removeEventListener('pointercancel', cancel)

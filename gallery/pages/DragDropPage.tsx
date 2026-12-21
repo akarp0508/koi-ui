@@ -21,8 +21,16 @@ const COLUMNS = [
   { id: 'done', title: 'Done', accepts: undefined, max: undefined },
 ]
 
+/** A copy of the board with 14 cards in the first column, inside a box that scrolls, to try auto-scroll. */
+const LONG: Record<string, Card[]> = {
+  todo: Array.from({ length: 14 }, (_, n) => ({ id: `l${n}`, type: 'task' as const, title: `Task ${n + 1}` })),
+  doing: [],
+  done: [],
+}
+
 export function DragDropPage() {
   const [lists, setLists] = useState(START)
+  const [longLists, setLongLists] = useState(LONG)
   const [handle, setHandle] = useState(false)
 
   return (
@@ -63,6 +71,28 @@ export function DragDropPage() {
           </div>
         </DragDropProvider>
         <p className="muted">Notes are refused by the middle dock, and it holds two cards at most. Press Escape to cancel a drag.</p>
+      </Example>
+
+      <Example title="Auto-scroll">
+        <p className="muted">Drag a card toward the top or bottom edge of the box (or of the window): it scrolls while you hold it there.</p>
+        <DragDropProvider onMove={(move) => setLongLists(moveItem(longLists, move, (card) => card.id))}>
+          <div className="board board-scroll">
+            {COLUMNS.map((column) => (
+              <div key={column.id} className="board-column">
+                <h3 style={{ textTransform: 'capitalize' }}>{column.id}</h3>
+                <Dock id={column.id} className="board-dock">
+                  {longLists[column.id].map((card) => (
+                    <Draggable key={card.id} id={card.id} type={card.type} dock={column.id}>
+                      <div className="board-card">
+                        <span>{card.title}</span>
+                      </div>
+                    </Draggable>
+                  ))}
+                </Dock>
+              </div>
+            ))}
+          </div>
+        </DragDropProvider>
       </Example>
     </Page>
   )
