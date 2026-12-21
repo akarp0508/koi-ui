@@ -15,6 +15,11 @@
   --radius-m: 10px; /* cards, panels, popups */
   --radius-pill: 999px;
 
+  /* The brand fills, the same in every theme (names as in koibranding). Always put ink text on them. */
+  --koi-ink: #111318;
+  --koi-lime: #c6f432;
+  --koi-orange: #ff5a1f;
+
   --font-xs: 0.8rem;
   --font-s: 0.87rem;
   --font-m: 1rem;
@@ -43,8 +48,10 @@
   --danger: #b83a0b;
   --on-danger: #fbf8f2;
   --warning: #8a5a00;
-  --gain: #4b7000;
-  --loss: #b83a0b;
+  /* Gain and loss as text colours. Lime and orange can't be read on paper, so in light they are plain ink;
+     the colour comes from a Chip instead. Dark uses the colours as text. */
+  --gain: #111318;
+  --loss: #111318;
 }
 
 @media (prefers-color-scheme: dark) {

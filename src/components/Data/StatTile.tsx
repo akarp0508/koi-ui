@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Chip } from './Chip'
 
 type StatTileProps = {
   label: string
@@ -6,7 +7,7 @@ type StatTileProps = {
   value: ReactNode
   /** Small line under the value, e.g. "+3.2% this month". */
   change?: string
-  /** gain/loss colour the value and change green or red. */
+  /** gain/loss: the change line becomes a lime or orange chip, and the number takes the gain/loss colour (lime/orange in dark, plain ink in light). */
   tone?: 'gain' | 'loss'
 }
 
@@ -16,7 +17,11 @@ export function StatTile({ label, value, change, tone }: StatTileProps) {
     <div className={['koi-tile', tone && `koi-tile-${tone}`].filter(Boolean).join(' ')}>
       <span className="koi-tile-label">{label}</span>
       <strong className="koi-tile-value">{value}</strong>
-      {change && <small className="koi-tile-change">{change}</small>}
+      {change && (
+        <small className="koi-tile-change">
+          <Chip tone={tone}>{change}</Chip>
+        </small>
+      )}
     </div>
   )
 }

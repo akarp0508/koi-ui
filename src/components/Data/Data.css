@@ -66,3 +66,40 @@
 .koi-row-clickable:hover td {
   background: var(--surface);
 }
+
+.koi-tile-gain .koi-tile-value {
+  color: var(--gain);
+}
+
+.koi-tile-loss .koi-tile-value {
+  color: var(--loss);
+}
+
+.koi-tile-change {
+  margin-top: var(--space-1);
+}
+
+/* A chip: a pill in the brand colour with ink text, the same on every theme */
+.koi-chip {
+  display: inline-block;
+  padding: 0.05rem var(--space-2);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.koi-chip-gain {
+  background: var(--koi-lime);
+  color: var(--koi-ink);
+}
+
+.koi-chip-loss {
+  background: var(--koi-orange);
+  color: var(--koi-ink);
+}
+
+.koi-chip-neutral {
+  border: var(--border-width) solid var(--border);
+  color: var(--muted);
+}

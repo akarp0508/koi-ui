@@ -1,4 +1,4 @@
-import { StatTile, StatTiles, Table, type Column } from '../../src'
+import { Chip, StatTile, StatTiles, Table, type Column } from '../../src'
 import { Example, Page } from '../Page'
 
 type Pond = { name: string; status: string; count: number }
@@ -40,11 +40,19 @@ export function DataPage() {
         <Table columns={COLUMNS} rows={PONDS} rowKey={(row) => row.name} />
       </Example>
 
+      <Example title="Chip" code={'<Chip tone="gain">Active</Chip>'}>
+        <div className="row">
+          <Chip tone="gain">+3.2%</Chip>
+          <Chip tone="loss">-2%</Chip>
+          <Chip>Neutral</Chip>
+        </div>
+      </Example>
+
       <Example title="Table with clickable rows and custom cells">
         <Table
           columns={[
             { key: 'name', label: 'Name' },
-            { key: 'status', label: 'Status', render: (row) => <span className={row.status === 'Active' ? 'gain' : 'muted'}>{row.status}</span> },
+            { key: 'status', label: 'Status', render: (row) => <Chip tone={row.status === 'Active' ? 'gain' : 'neutral'}>{row.status}</Chip> },
             { key: 'count', label: 'Count', numeric: true },
           ]}
           rows={PONDS}

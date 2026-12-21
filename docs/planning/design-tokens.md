@@ -29,9 +29,10 @@ Semantic colours (dark is the default look, light darkens lime and orange for te
 | `--danger` | `#FF5A1F` | `#B83A0B` |
 | `--on-danger` | `#111318` | `#FBF8F2` |
 | `--warning` | `#FBBF24` | `#8A5A00` |
-| `--gain` / `--ok` | `#C6F432` | `#4B7000` |
-| `--loss` | `#FF5A1F` | `#B83A0B` |
+| `--gain` | `#C6F432` | `#111318` |
+| `--loss` | `#FF5A1F` | `#111318` |
 
+- `--gain` / `--loss` are the text colours for positive and negative numbers: lime/orange in dark, plain ink in light (they can't be read on paper). Light mode shows the colour in a **Chip** instead: a lime or orange pill with ink text (`--koi-lime`, `--koi-orange`, `--koi-ink`, the same in every theme). One lime and one orange everywhere, no extra green shade.
 - Three modes: **system** (follows the OS), **light** and **dark**. The choice is stored in the browser and set as `data-theme` on `<html>`; with no `data-theme` the system setting applies (`prefers-color-scheme`).
 - Every text colour has at least 4.5:1 contrast on its background, in both themes.
 
