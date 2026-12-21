@@ -48,10 +48,10 @@
   --danger: #b83a0b;
   --on-danger: #fbf8f2;
   --warning: #8a5a00;
-  /* Gain and loss as text colours. Lime and orange can't be read on paper, so in light they are plain ink;
-     the colour comes from a Chip instead. Dark uses the colours as text. */
-  --gain: #111318;
-  --loss: #111318;
+  /* Gain and loss as text colours. Lime and orange can't be read on paper, so light uses a darker green
+     and the darkened orange; dark uses the brand colours. Chips use the brand fills instead. */
+  --gain: #3d7b00;
+  --loss: #b83a0b;
 }
 
 @media (prefers-color-scheme: dark) {

@@ -29,6 +29,7 @@ export function DataPage() {
         <StatTiles>
           <StatTile label="Total value" value="12 480 €" change="+3.2% this month" tone="gain" />
           <StatTile label="Open tasks" value="7" />
+          <StatTile label="Balance" value="-320 €" change="+5% vs last month" tone="loss" changeTone="gain" />
           <StatTile label="Overdue" value="3" change="-2 since Monday" tone="loss" />
         </StatTiles>
       </Example>

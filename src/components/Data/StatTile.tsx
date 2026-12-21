@@ -7,19 +7,21 @@ type StatTileProps = {
   value: ReactNode
   /** Small line under the value, e.g. "+3.2% this month". */
   change?: string
-  /** gain/loss: the change line becomes a lime or orange chip, and the number takes the gain/loss colour (lime/orange in dark, plain ink in light). */
+  /** Colours the number: gain or loss. */
   tone?: 'gain' | 'loss'
+  /** Colours the chip around the change line. Defaults to the number's tone; set it separately to differ. */
+  changeTone?: 'gain' | 'loss' | 'neutral'
 }
 
 /** A big number with a label and an optional change line. */
-export function StatTile({ label, value, change, tone }: StatTileProps) {
+export function StatTile({ label, value, change, tone, changeTone = tone }: StatTileProps) {
   return (
     <div className={['koi-tile', tone && `koi-tile-${tone}`].filter(Boolean).join(' ')}>
       <span className="koi-tile-label">{label}</span>
       <strong className="koi-tile-value">{value}</strong>
       {change && (
         <small className="koi-tile-change">
-          <Chip tone={tone}>{change}</Chip>
+          <Chip tone={changeTone}>{change}</Chip>
         </small>
       )}
     </div>
