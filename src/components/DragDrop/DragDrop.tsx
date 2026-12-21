@@ -1,4 +1,4 @@
-import { createContext, useContext, useRef, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { canDrop, insertionIndex, type DockRules, type Move } from './dragRules'
 
 /** How far (px) the pointer must travel before a press becomes a drag, so plain clicks still work. */
@@ -86,6 +86,11 @@ export function DragDropProvider({ onMove, children }: { onMove: (move: Move) =>
   const docks = useRef(new Map<string, DockRegistration>())
   const onMoveRef = useRef(onMove)
   onMoveRef.current = onMove
+  // Ends the drag in progress (removes its listeners); missing when nothing is pressed
+  const endDrag = useRef<() => void>(undefined)
+
+  // If the provider unmounts mid-drag, the window listeners must not outlive it
+  useEffect(() => () => endDrag.current?.(), [])
 
   const registerDock = (id: string, registration: DockRegistration) => {
     docks.current.set(id, registration)
@@ -96,6 +101,7 @@ export function DragDropProvider({ onMove, children }: { onMove: (move: Move) =>
 
   const press: DragContext['press'] = (event, item) => {
     if (event.button !== 0) return
+    endDrag.current?.()
     const rect = (event.currentTarget as HTMLElement).closest<HTMLElement>('[data-koi-draggable]')!.getBoundingClientRect()
     const start = { x: event.clientX, y: event.clientY }
     let current: DragState | undefined
@@ -120,8 +126,10 @@ export function DragDropProvider({ onMove, children }: { onMove: (move: Move) =>
       window.removeEventListener('pointerup', up)
       window.removeEventListener('pointercancel', cancel)
       window.removeEventListener('keydown', escape)
+      endDrag.current = undefined
       setDrag(undefined)
     }
+    endDrag.current = end
     const up = () => {
       if (current?.target) {
         onMoveRef.current({ ...item, toDock: current.target.dockId, index: current.target.index })
