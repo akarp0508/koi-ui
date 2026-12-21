@@ -93,3 +93,7 @@
 button[aria-pressed='true'] {
   background: var(--border);
 }
+
+.gain {
+  color: var(--gain);
+}

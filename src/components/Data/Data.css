@@ -1,0 +1,68 @@
+.koi-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--space-3);
+}
+
+.koi-tile {
+  padding: 0.8rem var(--space-4);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-m);
+}
+
+.koi-tile-label,
+.koi-tile-change {
+  display: block;
+  color: var(--muted);
+  font-size: var(--font-s);
+}
+
+.koi-tile-value {
+  display: block;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The label stays quiet; the number and the change carry the colour */
+.koi-tile-gain .koi-tile-value,
+.koi-tile-gain .koi-tile-change {
+  color: var(--gain);
+}
+
+.koi-tile-loss .koi-tile-value,
+.koi-tile-loss .koi-tile-change {
+  color: var(--loss);
+}
+
+.koi-table-scroll {
+  overflow-x: auto;
+}
+
+/* The header button looks like the header text */
+.koi-sort {
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+}
+
+.koi-sort:hover {
+  background: none;
+  color: var(--text);
+}
+
+.koi-number {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.koi-row-clickable {
+  cursor: pointer;
+}
+
+.koi-row-clickable:hover td {
+  background: var(--surface);
+}

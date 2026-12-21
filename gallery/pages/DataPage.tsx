@@ -1,0 +1,57 @@
+import { StatTile, StatTiles, Table, type Column } from '../../src'
+import { Example, Page } from '../Page'
+
+type Pond = { name: string; status: string; count: number }
+
+const PONDS: Pond[] = [
+  { name: 'Carp', status: 'Active', count: 12 },
+  { name: 'Goldfish', status: 'Closed', count: 3 },
+  { name: 'Koi', status: 'Active', count: 7 },
+  { name: 'Pond 10', status: 'Active', count: 30 },
+  { name: 'Pond 2', status: 'Closed', count: 1 },
+]
+
+const COLUMNS: Column<Pond>[] = [
+  { key: 'name', label: 'Name' },
+  { key: 'status', label: 'Status' },
+  { key: 'count', label: 'Count', numeric: true },
+]
+
+export function DataPage() {
+  return (
+    <Page title="Data display" intro="StatTile shows a big number; Table lists rows and sorts when you click a header.">
+      <Example
+        title="StatTile"
+        code={`<StatTiles>
+  <StatTile label="Total value" value="12 480 €" change="+3.2% this month" tone="gain" />
+</StatTiles>`}
+      >
+        <StatTiles>
+          <StatTile label="Total value" value="12 480 €" change="+3.2% this month" tone="gain" />
+          <StatTile label="Open tasks" value="7" />
+          <StatTile label="Overdue" value="3" change="-2 since Monday" tone="loss" />
+        </StatTiles>
+      </Example>
+
+      <Example
+        title="Table"
+        code={`<Table columns={columns} rows={rows} rowKey={(row) => row.name} />`}
+      >
+        <Table columns={COLUMNS} rows={PONDS} rowKey={(row) => row.name} />
+      </Example>
+
+      <Example title="Table with clickable rows and custom cells">
+        <Table
+          columns={[
+            { key: 'name', label: 'Name' },
+            { key: 'status', label: 'Status', render: (row) => <span className={row.status === 'Active' ? 'gain' : 'muted'}>{row.status}</span> },
+            { key: 'count', label: 'Count', numeric: true },
+          ]}
+          rows={PONDS}
+          rowKey={(row) => row.name}
+          onRowClick={(row) => alert(`Clicked ${row.name}`)}
+        />
+      </Example>
+    </Page>
+  )
+}
