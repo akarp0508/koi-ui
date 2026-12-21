@@ -16,7 +16,7 @@ const PAGES = [
 const MORE = [{ name: 'Archive', icon: icon('M3 7h18M5 7v13h14V7M9 11h6') }]
 
 /** A small example app, shown inside the "App shell" page. */
-export function ShellDemo({ themeState }: { themeState: ThemeState }) {
+export function ShellDemo({ themeState, phoneNav }: { themeState: ThemeState; phoneNav?: 'bar' | 'drawer' }) {
   const [page, setPage] = useState('Home')
   const item = ({ name, icon }: { name: string; icon: React.ReactNode }) => (
     <NavItem key={name} href="#/demo" icon={icon} active={page === name} onClick={() => setPage(name)}>
@@ -27,6 +27,7 @@ export function ShellDemo({ themeState }: { themeState: ThemeState }) {
   return (
     <AppShell
       name="Demo app"
+      phoneNav={phoneNav}
       nav={
         <>
           <NavGroup title="Boards">{PAGES.map(item)}</NavGroup>

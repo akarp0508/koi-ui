@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Example, Page } from '../Page'
 
-const SIZES = { Desktop: '100%', Phone: '390px' }
+const SIZES = { Desktop: '100%', Phone: '390px', 'Phone with drawer': '390px' }
 
 /** The shell is full-page, so it runs in an iframe: the phone size really triggers the phone layout. */
 export function ShellPage({ theme }: { theme: string }) {
@@ -22,7 +22,7 @@ export function ShellPage({ theme }: { theme: string }) {
           ))}
         </div>
         {/* Keyed by theme so the demo reloads and picks up the new theme */}
-        <iframe key={theme} title="App shell demo" className="shell-frame" src="#/demo" style={{ width: SIZES[size] }} />
+        <iframe key={theme} title="App shell demo" className="shell-frame" src={size === 'Phone with drawer' ? '#/demo-drawer' : '#/demo'} style={{ width: SIZES[size] }} />
       </Example>
     </Page>
   )

@@ -36,6 +36,7 @@ export function App() {
   }, [])
 
   if (route === 'demo') return <ShellDemo themeState={themeState} />
+  if (route === 'demo-drawer') return <ShellDemo themeState={themeState} phoneNav="drawer" />
 
   return (
     // The gallery is built with koiui's own shell

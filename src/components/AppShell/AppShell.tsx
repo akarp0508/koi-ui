@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Brand } from '../Logo/Brand'
 import { Modal } from '../Modal/Modal'
 
@@ -10,6 +10,10 @@ type AppShellProps = {
   /** Content of the settings popup. When missing, there is no settings button. */
   settings?: ReactNode
   settingsLabel?: string
+  /** How navigation looks on a phone: 'bar' (default) is a bottom bar; 'drawer' is a menu button that slides the navigation in from the left. */
+  phoneNav?: 'bar' | 'drawer'
+  /** Text for the menu button of the drawer. */
+  menuLabel?: string
   children: ReactNode
 }
 
@@ -17,14 +21,38 @@ type AppShellProps = {
  * The page frame: sidebar with brand, navigation and settings on a wide screen;
  * a top bar plus a bottom navigation bar on a phone.
  */
-export function AppShell({ name, nav, settings, settingsLabel = 'Settings', children }: AppShellProps) {
+export function AppShell({ name, nav, settings, settingsLabel = 'Settings', phoneNav = 'bar', menuLabel = 'Menu', children }: AppShellProps) {
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && setMenuOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [menuOpen])
 
   return (
-    <div className="koi-shell">
+    <div className="koi-shell" data-phone-nav={phoneNav} data-menu-open={menuOpen ? '' : undefined}>
+      {/* Before the sidebar, so the sidebar (and the drawer inside it) is stacked above the dimmed page */}
+      <div className="koi-drawer-backdrop" onClick={() => setMenuOpen(false)} />
       <aside className="koi-sidebar">
+        {phoneNav === 'drawer' && (
+          <button
+            className="koi-menu-button"
+            aria-label={menuLabel}
+            aria-expanded={menuOpen}
+            aria-controls="koi-nav"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            ☰
+          </button>
+        )}
         <Brand name={name} />
-        <nav className="koi-nav">{nav}</nav>
+        {/* Choosing an item closes the drawer; on a wide screen or in bar mode this changes nothing */}
+        <nav id="koi-nav" className="koi-nav" onClick={(event) => (event.target as HTMLElement).closest('a') && setMenuOpen(false)}>
+          {nav}
+        </nav>
         {settings && (
           <button className="koi-settings-button" onClick={() => setSettingsOpen(true)}>
             <span aria-hidden="true">⚙</span> {settingsLabel}
