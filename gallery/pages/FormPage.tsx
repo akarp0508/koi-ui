@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Checkbox, Field, FieldRow, Input, RadioGroup, Select, Textarea } from '../../src'
+import { Checkbox, CopyField, Field, FieldRow, Input, RadioGroup, Select, Textarea } from '../../src'
 import { Example, Page } from '../Page'
 
 export function FormPage() {
@@ -72,6 +72,10 @@ export function FormPage() {
           ]}
         />
         <p>Chosen: {remember}</p>
+      </Example>
+
+      <Example title="CopyField" code={'<CopyField label="Address" value="http://localhost:47213/mcp" hint="Paste it into the agent" />'}>
+        <CopyField label="Address" value="http://localhost:47213/mcp" hint="Paste it into the agent" />
       </Example>
     </Page>
   )
