@@ -8,8 +8,8 @@ type CardBase = {
 }
 
 type StaticCard = CardBase & {
-  /** A heading at the top of the card. It also names the card for screen readers. */
-  title?: string
+  /** A heading at the top of the card. It also names the card for screen readers. Usually text; can be e.g. an Input while renaming. */
+  title?: ReactNode
   /** Heading level of the title (default 3). */
   titleLevel?: 2 | 3 | 4
   /** Buttons or links at the right end of the title row. */
