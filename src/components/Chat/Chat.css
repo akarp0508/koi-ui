@@ -40,7 +40,8 @@
   border: var(--border-width) solid var(--border);
 }
 
-.koi-chat-message[data-role='note'] {
+.koi-chat-message[data-role='note'],
+.koi-chat-message[data-role='tool'] {
   align-self: flex-start;
   padding: 0 var(--space-2);
   color: var(--muted);
@@ -76,4 +77,9 @@
   font-family: var(--font-mono);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+/* The tools of a group, one under the other */
+.koi-chat-tools > .koi-chat-message {
+  margin: var(--space-1) 0 0 var(--space-3);
 }

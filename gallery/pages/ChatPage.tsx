@@ -4,7 +4,7 @@ import { Example, Page } from '../Page'
 
 const REPLY = 'There are three cards in "To do". The oldest is "Buy milk".'
 
-/** A pretend agent: shows a tool note, then types its reply word by word. */
+/** A pretend agent: shows two tool calls (grouped), then types its reply word by word. */
 function useFakeAgent() {
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [busy, setBusy] = useState(false)
@@ -15,7 +15,9 @@ function useFakeAgent() {
     const id = String(Date.now())
     setBusy(true)
     setMessages((all) => [...all, { id: `${id}u`, role: 'user', text }])
-    timers.current.push(setTimeout(() => setMessages((all) => [...all, { id: `${id}n`, role: 'note', text: 'Used cards_list' }]), 400))
+    // Two tool calls in a row show as one group; a lone call would stay a single line.
+    timers.current.push(setTimeout(() => setMessages((all) => [...all, { id: `${id}n1`, role: 'tool', text: 'Used board_show', details: 'Input:\n{}\n\nResult:\n{"columns": 3}' }]), 400))
+    timers.current.push(setTimeout(() => setMessages((all) => [...all, { id: `${id}n2`, role: 'tool', text: 'Used cards_list', details: 'Input:\n{"limit": 5}\n\nResult:\n{"total": 3}' }]), 700))
     REPLY.split(' ').forEach((_, index, words) => {
       timers.current.push(setTimeout(() => {
         const partial = words.slice(0, index + 1).join(' ')

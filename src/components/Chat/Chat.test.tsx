@@ -35,6 +35,38 @@ test('shows the messages with their roles, or the empty text', () => {
   expect(render(<Chat messages={[]} onSend={vi.fn()} empty="Ask something" />).textContent).toContain('Ask something')
 })
 
+test('tool messages in a row become one group, a lone tool stays a line, and the agent text splits groups', () => {
+  const tool = (id: string, name: string): ChatMessage => ({ id, role: 'tool', text: `Used ${name}`, details: 'Input: {}' })
+  const host = render(
+    <Chat
+      messages={[
+        tool('1', 'a'), tool('2', 'b'), tool('3', 'c'),
+        { id: '4', role: 'agent', text: 'Done.' },
+        tool('5', 'd'),
+      ]}
+      onSend={vi.fn()}
+    />,
+  )
+  const groups = host.querySelectorAll('.koi-chat-tools')
+  expect(groups).toHaveLength(1)
+  expect(groups[0].querySelector(':scope > summary')!.textContent).toBe('Used 3 tools')
+  expect(groups[0].querySelectorAll(':scope > details')).toHaveLength(3)
+  expect((groups[0] as HTMLDetailsElement).open).toBe(false)
+  const lone = host.querySelectorAll('.koi-chat-messages > details[data-role="tool"]:not(.koi-chat-tools)')
+  expect([...lone].map((el) => el.querySelector('summary')!.textContent)).toEqual(['Used d'])
+})
+
+test('the group line can be worded by the app', () => {
+  const host = render(
+    <Chat
+      messages={[{ id: '1', role: 'tool', text: 'x' }, { id: '2', role: 'tool', text: 'y' }]}
+      onSend={vi.fn()}
+      toolsLabel={(count) => `${count} Werkzeuge`}
+    />,
+  )
+  expect(host.querySelector('.koi-chat-tools > summary')!.textContent).toBe('2 Werkzeuge')
+})
+
 test('a note with details is collapsed until expanded', () => {
   const host = render(<Chat messages={[{ id: '1', role: 'note', text: 'Used cards_list', details: 'Input: {}' }]} onSend={vi.fn()} />)
   const details = host.querySelector('details')!
