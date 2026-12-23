@@ -11,6 +11,8 @@ export type ChatMessage = {
   text: string
   /** For a note: more to show when the person expands it (collapsed by default, like a tool call in Claude Code). */
   details?: string
+  /** A small button at the end of the line, e.g. Undo on a tool the agent used. */
+  action?: { label: string; onClick: () => void }
 }
 
 type ChatProps = {
@@ -48,14 +50,32 @@ function groupTools(messages: ChatMessage[]): (ChatMessage | ChatMessage[])[] {
   return items
 }
 
+function renderAction(message: ChatMessage) {
+  if (!message.action) return null
+  const { label, onClick } = message.action
+  return (
+    <Button
+      variant="link"
+      size="small"
+      className="koi-chat-action"
+      onClick={(event) => {
+        event.preventDefault() // inside a <summary>: don't open or close the details
+        onClick()
+      }}
+    >
+      {label}
+    </Button>
+  )
+}
+
 function renderMessage(message: ChatMessage) {
   return message.details ? (
     <details key={message.id} className="koi-chat-message" data-role={message.role}>
-      <summary>{message.text}</summary>
+      <summary>{message.text}{renderAction(message)}</summary>
       <pre>{message.details}</pre>
     </details>
   ) : (
-    <div key={message.id} className="koi-chat-message" data-role={message.role}>{message.text}</div>
+    <div key={message.id} className="koi-chat-message" data-role={message.role}>{message.text}{renderAction(message)}</div>
   )
 }
 

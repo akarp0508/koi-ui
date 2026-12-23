@@ -48,6 +48,11 @@
   font-size: var(--font-s);
 }
 
+/* A small button at the end of a line, e.g. Undo */
+.koi-chat-action {
+  margin-left: var(--space-2);
+}
+
 .koi-chat-input {
   display: grid;
   gap: var(--space-2);
