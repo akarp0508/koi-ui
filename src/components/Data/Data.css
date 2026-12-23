@@ -103,3 +103,53 @@
   border: var(--border-width) solid var(--border);
   color: var(--muted);
 }
+
+/* LineChart */
+.koi-chart {
+  margin: 0;
+  color: var(--muted);
+}
+
+.koi-chart svg {
+  display: block;
+  width: 100%;
+  height: 10rem;
+  overflow: visible;
+}
+
+.koi-chart-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.koi-chart-area {
+  fill: currentColor;
+  opacity: 0.12;
+}
+
+.koi-chart-hit {
+  fill: transparent;
+}
+
+.koi-chart-gain {
+  color: var(--gain);
+}
+
+.koi-chart-loss {
+  color: var(--loss);
+}
+
+.koi-chart-range {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-size: var(--font-s);
+}
+
+.koi-chart-empty {
+  padding: var(--space-4);
+  text-align: center;
+}
