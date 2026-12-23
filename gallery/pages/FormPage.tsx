@@ -1,7 +1,9 @@
-import { Checkbox, Field, FieldRow, Input, Select, Textarea } from '../../src'
+import { useState } from 'react'
+import { Checkbox, Field, FieldRow, Input, RadioGroup, Select, Textarea } from '../../src'
 import { Example, Page } from '../Page'
 
 export function FormPage() {
+  const [remember, setRemember] = useState<'always' | 'session' | 'never'>('never')
   return (
     <Page title="Form pieces" intro="Field gives a control its label, hint and error, and connects them for screen readers. Input, Select and Textarea pick that up on their own.">
       <Example
@@ -48,6 +50,28 @@ export function FormPage() {
         <Checkbox label="Keep me signed in" hint="Only on this device" defaultChecked />
         <Checkbox label="Send me updates" />
         <Checkbox label="Disabled" disabled />
+      </Example>
+
+      <Example
+        title="RadioGroup"
+        code={`<RadioGroup
+  label="Ask again"
+  value={value}
+  onChange={setValue}
+  options={[{ value: 'never', label: 'Every time' }, { value: 'session', label: 'Not until I close the app' }]}
+/>`}
+      >
+        <RadioGroup
+          label="Ask again"
+          value={remember}
+          onChange={setRemember}
+          options={[
+            { value: 'never', label: 'Every time' },
+            { value: 'session', label: 'Not until I close the app', hint: 'Forgotten when the app closes' },
+            { value: 'always', label: 'Never (this device)' },
+          ]}
+        />
+        <p>Chosen: {remember}</p>
       </Example>
     </Page>
   )
