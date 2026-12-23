@@ -1,6 +1,8 @@
 .koi-dock {
   display: flex;
   flex-direction: column;
+  /* Grows to fill a flex column parent (e.g. a Card), so the whole column is a drop zone */
+  flex: 1 1 auto;
   gap: var(--space-2);
   min-height: 4rem;
   padding: var(--space-2);

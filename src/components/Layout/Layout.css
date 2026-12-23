@@ -1,0 +1,91 @@
+.koi-heading {
+  margin: 0;
+  font-weight: 600;
+}
+
+.koi-heading-title {
+  font-size: var(--font-xl);
+}
+
+.koi-heading-section {
+  font-size: var(--font-l);
+}
+
+.koi-heading-small {
+  font-size: var(--font-m);
+}
+
+.koi-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.koi-heading-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.koi-card {
+  display: block;
+  width: 100%;
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-m);
+  color: inherit;
+  text-align: left;
+}
+
+/* A titled or plain card lets its content grow to the bottom, e.g. a Dock that fills a column. */
+.koi-card:not(.koi-card-clickable) {
+  display: flex;
+  flex-direction: column;
+}
+
+.koi-card-surface {
+  background: var(--surface);
+}
+
+.koi-card-plain {
+  background: var(--bg);
+}
+
+.koi-card-title {
+  margin-bottom: var(--space-3);
+}
+
+.koi-card-clickable {
+  font: inherit;
+  cursor: pointer;
+}
+
+.koi-card-clickable:hover {
+  border-color: var(--accent);
+}
+
+/* Items side by side and as tall as the row; the row scrolls sideways only when they would get narrower than --koi-columns-min. */
+.koi-columns {
+  display: flex;
+  /* Columns are as tall as the row, and the row grows to fill a Stack with `fill`. */
+  flex: 1 1 auto;
+  align-items: stretch;
+  gap: var(--space-4);
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+}
+
+.koi-columns > * {
+  flex: 1 1 0;
+  min-width: var(--koi-columns-min);
+}
+
+.koi-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--koi-stack-gap);
+}
+
+.koi-stack-fill {
+  height: 100%;
+}

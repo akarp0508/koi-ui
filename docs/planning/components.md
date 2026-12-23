@@ -13,6 +13,7 @@ Run `npm run gallery` to see each one on its own page.
 5. **Form pieces**: `Field` (label, hint, error), `FieldRow`, `Input`, `Select`, `Textarea`, `Checkbox`.
 6. **Data display**: `StatTile` and `StatTiles` (number and change chip with independent tones), `Chip`, sortable `Table`.
 7. **Drag and drop**: `DragDropProvider`, `Dock` (accepts by type, maximum count, reordering), `Draggable` and `DragHandle`. Mouse and touch through pointer events, auto-scroll near the edges, keyboard dragging with screen reader announcements. The library offers the primitives; the board screen is the app's.
+8. **Layout**: `Heading` (level for meaning, size for look, optional actions), `Card` (surface with optional title and actions; with `onClick` the whole card is one button; `tone="plain"` for a card inside a card), `Columns` (equal-width children that scroll sideways below a minimum width and are as tall as the row) and `Stack` (vertical spacing from the spacing tokens; `fill` makes it as tall as its parent). A `Dock` grows to fill a Card.
 
 ## Proposed (not built)
 
