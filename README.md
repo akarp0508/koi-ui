@@ -52,7 +52,7 @@ export function App() {
 }
 ```
 
-Light, dark and system themes work out of the box. Extra themes are a CSS block plus a name: see `src/themes/ocean.css`.
+Light, dark and system themes work out of the box. Extra themes are a CSS block plus a name: see `src/themes/ocean.css`. Themes can also come as data (e.g. files the app reads): `useThemeFiles([{ name: "forest", base: "dark", tokens: { "--accent": "#5fd38d" } }])` turns them into CSS (colour tokens and valid colours only), remembers them for the next start, and gives the names and bases to pass to `useTheme(names, bases)`. A name of an existing theme overrides its colours.
 
 **Getting a newer version:** `npm update koi-ui` in the app (the lockfile pins the exact commit it installed).
 

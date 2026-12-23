@@ -54,8 +54,10 @@
   --loss: #b83a0b;
 }
 
+/* "system" in a dark OS. :where keeps this rule weak, so any theme's own rule wins over it;
+   themes from files based on light (data-base) stay light. */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+  :root:where(:not([data-theme='light'], [data-base='light'])) {
     --bg: #111318;
     --surface: #1a1d24;
     --border: #2e323c;
@@ -76,7 +78,9 @@
   color-scheme: light;
 }
 
-:root[data-theme='dark'] {
+/* Also the base of a theme from a file that says "base": "dark" (see themeFiles.ts) */
+:root[data-theme='dark'],
+:root[data-base='dark'] {
   color-scheme: dark;
   --bg: #111318;
   --surface: #1a1d24;
