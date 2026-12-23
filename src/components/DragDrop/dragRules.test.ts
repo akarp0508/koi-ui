@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { canDrop, insertionIndex, moveItem } from './dragRules'
+import { canDrop, chooseDock, insertionIndex, moveItem } from './dragRules'
 
 const drop = { type: 'task', fromDock: 'a', toDock: 'b', count: 1 }
 
@@ -44,4 +44,19 @@ test('moving does not change the input, and an unknown id changes nothing', () =
 test('an index past the end appends', () => {
   const next = moveItem(lists, { id: '1', type: 't', fromDock: 'a', toDock: 'b', index: 99 }, id)
   expect(next.b).toEqual(['4', '1'])
+})
+
+test('the nearest dock that accepts the type takes the drop, the innermost on a tie', () => {
+  const board = { id: 'board', distance: 0, area: 1000, accepts: ['column'] }
+  const column = { id: 'column', distance: 0, area: 100, accepts: ['card'] }
+  const otherColumn = { id: 'other', distance: 10, area: 100, accepts: ['card'] }
+  expect(chooseDock([board, column], 'card')).toBe('column')
+  expect(chooseDock([board, column, otherColumn], 'column')).toBe('board')
+  // Equal distance: the smaller box wins
+  expect(chooseDock([{ id: 'outer', distance: 0, area: 500 }, { id: 'inner', distance: 0, area: 50 }], 'any')).toBe('inner')
+})
+
+test('with no accepting dock the nearest one is chosen, so it can show that it refuses', () => {
+  expect(chooseDock([{ id: 'a', distance: 5, area: 1, accepts: ['x'] }, { id: 'b', distance: 2, area: 1, accepts: ['y'] }], 'z')).toBe('b')
+  expect(chooseDock([], 'z')).toBeUndefined()
 })

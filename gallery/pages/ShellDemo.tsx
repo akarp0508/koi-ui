@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AppShell, NavGroup, NavItem, ThemePicker } from '../../src'
+import { AppShell, Chat, Drawer, NavGroup, NavItem, ThemePicker } from '../../src'
 import type { ThemeState } from '../App'
 
 // Simple demo icons; real apps bring their own
@@ -18,6 +18,7 @@ const MORE = [{ name: 'Archive', icon: icon('M3 7h18M5 7v13h14V7M9 11h6') }]
 /** A small example app, shown inside the "App shell" page. */
 export function ShellDemo({ themeState, phoneNav }: { themeState: ThemeState; phoneNav?: 'bar' | 'drawer' }) {
   const [page, setPage] = useState('Home')
+  const [chatOpen, setChatOpen] = useState(false)
   const item = ({ name, icon }: { name: string; icon: React.ReactNode }) => (
     <NavItem key={name} href="#/demo" icon={icon} active={page === name} onClick={() => setPage(name)}>
       {name}
@@ -34,10 +35,14 @@ export function ShellDemo({ themeState, phoneNav }: { themeState: ThemeState; ph
           <NavGroup title="More">{MORE.map(item)}</NavGroup>
         </>
       }
+      sidebarActions={<button onClick={() => setChatOpen(true)}><span aria-hidden="true">✦</span> Chat</button>}
       settings={<ThemePicker theme={themeState.theme} themes={themeState.themes} onChange={themeState.setTheme} />}
     >
       <h1>{page}</h1>
-      <p style={{ color: 'var(--muted)' }}>Open Settings to change the theme.</p>
+      <p style={{ color: 'var(--muted)' }}>Open Settings to change the theme. The Chat button is a sidebar action (hidden on a phone).</p>
+      <Drawer open={chatOpen} title="Chat" onClose={() => setChatOpen(false)}>
+        <Chat messages={[{ id: '1', role: 'user', text: 'Hello' }, { id: '2', role: 'agent', text: 'Hi! This is only a demo.' }]} onSend={() => {}} />
+      </Drawer>
     </AppShell>
   )
 }

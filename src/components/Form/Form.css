@@ -59,3 +59,16 @@
 .koi-check .koi-field-hint {
   margin-left: 1.5rem;
 }
+
+.koi-radio-group {
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  border: none;
+}
+
+.koi-radio-group legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  color: var(--muted);
+  font-size: var(--font-s);
+}

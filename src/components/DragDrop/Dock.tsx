@@ -1,4 +1,4 @@
-import { Children, isValidElement, useEffect, useRef, type ReactNode } from 'react'
+import { Children, isValidElement, useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 import { useDrag } from './DragDrop'
 import type { DockRules } from './dragRules'
 
@@ -7,17 +7,19 @@ type DockProps = DockRules & {
   id: string
   /** Readable name for screen reader announcements, e.g. "Doing". Defaults to the id. */
   label?: string
+  /** Items shown side by side, equal width like Columns (use `min` for their narrowest width). */
+  min?: string
   /** Draggable items. They must be direct children, because their order sets the drop position. */
   children: ReactNode
   className?: string
 }
 
 /** A place that takes Draggables, optionally only some types and only up to a limit. */
-export function Dock({ id, label = id, accepts, max, children, className }: DockProps) {
+export function Dock({ id, label = id, accepts, max, direction = 'vertical', min = '10rem', children, className }: DockProps) {
   const { drag, registerDock } = useDrag()
   const element = useRef<HTMLDivElement>(null)
 
-  useEffect(() => registerDock(id, { element: element.current!, accepts, max, label }), [id, label, accepts, max, registerDock])
+  useEffect(() => registerDock(id, { element: element.current!, accepts, max, direction, label }), [id, label, accepts, max, direction, registerDock])
 
   // Where the dashed slot goes: the drop position, counting only items that are not being dragged
   const slot = drag?.target?.dockId === id ? drag.target.index : undefined
@@ -28,9 +30,10 @@ export function Dock({ id, label = id, accepts, max, children, className }: Dock
     if (keyboardDrag) slotElement.current?.scrollIntoView({ block: 'nearest' })
   }, [keyboardDrag, slot])
 
+  const horizontal = direction === 'horizontal'
   const content: ReactNode[] = []
   const makeSlot = () => (
-    <div key="koi-slot" ref={slotElement} className="koi-slot" style={{ height: drag!.height }}>
+    <div key="koi-slot" ref={slotElement} className="koi-slot" style={horizontal ? undefined : { height: drag!.height }}>
       {drag!.keyboard?.preview}
     </div>
   )
@@ -46,7 +49,14 @@ export function Dock({ id, label = id, accepts, max, children, className }: Dock
   const state = drag?.hoverDock?.id === id ? (drag.hoverDock.accepted ? 'accepting' : 'refusing') : undefined
 
   return (
-    <div ref={element} className={['koi-dock', className].filter(Boolean).join(' ')} data-dock-state={state}>
+    <div
+      ref={element}
+      // A horizontal dock lays itself out like Columns
+      className={['koi-dock', horizontal && 'koi-columns', className].filter(Boolean).join(' ')}
+      style={horizontal ? ({ '--koi-columns-min': min } as CSSProperties) : undefined}
+      data-direction={direction}
+      data-dock-state={state}
+    >
       {content}
     </div>
   )

@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { scrollAt } from './autoScroll'
-import { canDrop, insertionIndex, type DockRules, type Move } from './dragRules'
+import { canDrop, chooseDock, insertionIndex, type DockCandidate, type DockRules, type Move } from './dragRules'
 import { clampIndex, DEFAULT_INSTRUCTIONS, defaultAnnounce, neighbourDock, type KeyboardDragEvent } from './keyboardDrag'
 
 /** How far (px) the pointer must travel before a press becomes a drag, so plain clicks still work. */
@@ -58,33 +58,35 @@ function itemsOf(dock: HTMLElement) {
   )
 }
 
-/** The dock under the pointer: one that contains it, otherwise the nearest within DOCK_REACH. */
-function dockAt(docks: Map<string, DockRegistration>, x: number, y: number) {
-  let best: { id: string; dock: DockRegistration; distance: number } | undefined
+/** The dock under the pointer: the best one of those that contain it or are within DOCK_REACH (see chooseDock). */
+function dockAt(docks: Map<string, DockRegistration>, type: string, x: number, y: number) {
+  const candidates: DockCandidate[] = []
   for (const [id, dock] of docks) {
     const box = dock.element.getBoundingClientRect()
     // Distance from the pointer to the box; 0 when the pointer is inside it
     const distance = Math.hypot(Math.max(box.left - x, 0, x - box.right), Math.max(box.top - y, 0, y - box.bottom))
-    if (distance <= DOCK_REACH && (!best || distance < best.distance)) best = { id, dock, distance }
+    if (distance <= DOCK_REACH) candidates.push({ id, distance, area: box.width * box.height, accepts: dock.accepts })
   }
-  return best
+  const id = chooseDock(candidates, type)
+  return id === undefined ? undefined : { id, dock: docks.get(id)! }
 }
 
 /** Works out which dock is under the pointer and where the item would land in it. */
 function locate(docks: Map<string, DockRegistration>, item: Pick<DragState, 'type' | 'fromDock'>, x: number, y: number) {
-  const found = dockAt(docks, x, y)
+  const found = dockAt(docks, item.type, x, y)
   if (!found) return {}
 
   const items = itemsOf(found.dock.element)
   const count = items.length + (item.fromDock === found.id ? 1 : 0)
   const accepted = canDrop(found.dock, { type: item.type, fromDock: item.fromDock, toDock: found.id, count })
+  const horizontal = found.dock.direction === 'horizontal'
   const middles = items.map((element) => {
     const rect = element.getBoundingClientRect()
-    return rect.top + rect.height / 2
+    return horizontal ? rect.left + rect.width / 2 : rect.top + rect.height / 2
   })
   return {
     hoverDock: { id: found.id, accepted },
-    target: accepted ? { dockId: found.id, index: insertionIndex(middles, y) } : undefined,
+    target: accepted ? { dockId: found.id, index: insertionIndex(middles, horizontal ? x : y) } : undefined,
   }
 }
 
@@ -180,10 +182,14 @@ export function DragDropProvider({
         return finish()
       }
 
-      if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
-        target = { ...target, index: clampIndex(target.index + (event.key === 'ArrowUp' ? -1 : 1), othersIn(target.dockId)) }
+      // Along the dock's own direction the arrows move within it; the other two jump to a neighbouring dock
+      const horizontal = docks.current.get(target.dockId)!.direction === 'horizontal'
+      const backwardKey = horizontal ? 'ArrowLeft' : 'ArrowUp'
+      const forwardKey = horizontal ? 'ArrowRight' : 'ArrowDown'
+      if (event.key === backwardKey || event.key === forwardKey) {
+        target = { ...target, index: clampIndex(target.index + (event.key === backwardKey ? -1 : 1), othersIn(target.dockId)) }
       } else {
-        const next = neighbourDock(dockIdsInPageOrder(), target.dockId, event.key === 'ArrowLeft' ? -1 : 1, (dockId) => {
+        const next = neighbourDock(dockIdsInPageOrder(), target.dockId, event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 1, (dockId) => {
           const candidate = docks.current.get(dockId)!
           const count = othersIn(dockId) + (dockId === item.fromDock ? 1 : 0)
           return canDrop(candidate, { type: item.type, fromDock: item.fromDock, toDock: dockId, count })

@@ -96,6 +96,21 @@
   border-color: transparent;
 }
 
+.koi-sidebar-actions {
+  display: grid;
+  margin-top: auto;
+}
+
+.koi-sidebar-actions button {
+  text-align: left;
+  border-color: transparent;
+}
+
+/* With actions above it, they take the free space instead */
+.koi-sidebar-actions + .koi-settings-button {
+  margin-top: 0;
+}
+
 .koi-menu-button,
 .koi-drawer-backdrop {
   display: none;
@@ -137,6 +152,10 @@
 
   .koi-settings-button {
     margin: 0;
+  }
+
+  .koi-sidebar-actions {
+    display: none;
   }
 
   .koi-nav-title,

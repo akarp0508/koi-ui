@@ -1,0 +1,52 @@
+.koi-drawer-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: min(28rem, 100vw);
+  background: var(--surface);
+  border-left: var(--border-width) solid var(--border);
+  animation: koi-drawer-in 0.18s ease-out;
+}
+
+.koi-drawer-panel:focus {
+  outline: none;
+}
+
+.koi-drawer-panel > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border-width) solid var(--border);
+}
+
+.koi-drawer-panel > header h2 {
+  margin: 0;
+  font-size: var(--font-m);
+}
+
+.koi-drawer-close {
+  border-color: transparent;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.koi-drawer-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes koi-drawer-in {
+  from { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .koi-drawer-panel { animation: none; }
+}
