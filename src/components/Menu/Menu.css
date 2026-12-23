@@ -1,0 +1,39 @@
+/* The list of a Menu: a popover in the top layer, placed next to its button by Menu.tsx. */
+.koi-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  min-width: 10rem;
+  padding: var(--space-1);
+  background: var(--surface);
+  color: var(--text);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-m);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 20%);
+}
+
+.koi-menu:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+
+.koi-menu-item {
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius-s);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.koi-menu-item:hover,
+.koi-menu-item:focus-visible {
+  background: var(--bg);
+  outline: none;
+}
+
+.koi-menu-item-danger {
+  color: var(--danger);
+}
