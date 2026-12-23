@@ -1,5 +1,7 @@
 export { useTheme } from './tokens/useTheme'
 export type { Theme } from './tokens/useTheme'
+export { useThemeFiles, cleanThemeFiles, themeFilesCss, THEME_COLOR_TOKENS } from './tokens/themeFiles'
+export type { ThemeFile } from './tokens/themeFiles'
 export { Logo } from './components/Logo/Logo'
 export { Brand } from './components/Logo/Brand'
 export { Modal } from './components/Modal/Modal'
