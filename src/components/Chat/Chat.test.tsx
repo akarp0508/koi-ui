@@ -35,6 +35,14 @@ test('shows the messages with their roles, or the empty text', () => {
   expect(render(<Chat messages={[]} onSend={vi.fn()} empty="Ask something" />).textContent).toContain('Ask something')
 })
 
+test('a note with details is collapsed until expanded', () => {
+  const host = render(<Chat messages={[{ id: '1', role: 'note', text: 'Used cards_list', details: 'Input: {}' }]} onSend={vi.fn()} />)
+  const details = host.querySelector('details')!
+  expect(details.querySelector('summary')!.textContent).toBe('Used cards_list')
+  expect(details.open).toBe(false)
+  expect(details.querySelector('pre')!.textContent).toBe('Input: {}')
+})
+
 test('Enter sends the trimmed text and clears the box; Shift+Enter and empty text do not send', () => {
   const onSend = vi.fn()
   const host = render(<Chat messages={[]} onSend={onSend} />)

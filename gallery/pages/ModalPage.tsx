@@ -69,7 +69,7 @@ export function ModalPage() {
           open={askOpen}
           title="An agent wants to make a change"
           summary={'Delete card "Write docs"'}
-          details="Tool: cards_delete  ·  Input: {&quot;id&quot;:&quot;9f2c…&quot;}"
+          details="Tool: cards_delete"
           choice={{
             label: 'Ask again',
             defaultValue: 'every',

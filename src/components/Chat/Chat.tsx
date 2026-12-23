@@ -6,6 +6,8 @@ export type ChatMessage = {
   /** `user`: the person's message; `agent`: a reply (may still be growing); `note`: a small line such as "Used cards_list". */
   role: 'user' | 'agent' | 'note'
   text: string
+  /** For a note: more to show when the person expands it (collapsed by default, like a tool call in Claude Code). */
+  details?: string
 }
 
 type ChatProps = {
@@ -45,9 +47,16 @@ export function Chat({ messages, onSend, busy, onNewChat, placeholder = 'Write a
     <div className="koi-chat">
       <div className="koi-chat-messages" role="log" aria-live="polite">
         {messages.length === 0 && empty && <p className="koi-chat-empty">{empty}</p>}
-        {messages.map((message) => (
-          <div key={message.id} className="koi-chat-message" data-role={message.role}>{message.text}</div>
-        ))}
+        {messages.map((message) =>
+          message.details ? (
+            <details key={message.id} className="koi-chat-message" data-role={message.role}>
+              <summary>{message.text}</summary>
+              <pre>{message.details}</pre>
+            </details>
+          ) : (
+            <div key={message.id} className="koi-chat-message" data-role={message.role}>{message.text}</div>
+          ),
+        )}
         <div ref={end} />
       </div>
       <div className="koi-chat-input">

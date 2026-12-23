@@ -8,3 +8,7 @@
   font-size: var(--font-s);
   overflow-wrap: anywhere;
 }
+
+.koi-confirm-details > summary {
+  cursor: pointer;
+}

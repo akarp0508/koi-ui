@@ -8,7 +8,7 @@ type ConfirmDialogProps<V extends string> = {
   title: string
   /** The sentence that says what will happen, e.g. `Delete card "Write docs"`. */
   summary: ReactNode
-  /** Smaller, quieter text under the summary, e.g. technical details. */
+  /** Technical details, hidden until the person expands "Details". */
   details?: ReactNode
   /** An extra choice shown as radio buttons under the summary, e.g. how long to remember the answer. */
   choice?: { label: string; options: { value: V; label: string; hint?: string }[]; defaultValue: V }
@@ -60,7 +60,12 @@ export function ConfirmDialog<V extends string = string>({
       }
     >
       <p className="koi-confirm-summary">{summary}</p>
-      {details && <div className="koi-confirm-details">{details}</div>}
+      {details && (
+        <details className="koi-confirm-details">
+          <summary>Details</summary>
+          {details}
+        </details>
+      )}
       {choice && <RadioGroup label={choice.label} options={choice.options} value={chosen ?? choice.defaultValue} onChange={setChosen} />}
     </Modal>
   )
