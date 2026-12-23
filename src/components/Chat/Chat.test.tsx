@@ -114,3 +114,13 @@ test('Drawer shows its title and content only while open, and closes with the bu
   act(() => void host.querySelector('aside')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })))
   expect(onClose).toHaveBeenCalledTimes(2)
 })
+
+test('a message can end with a small action button', () => {
+  const onClick = vi.fn()
+  const host = render(<Chat messages={[{ id: '1', role: 'tool', text: 'Used cards_move', details: 'Input: {}', action: { label: 'Undo', onClick } }]} onSend={() => {}} />)
+  const button = [...host.querySelectorAll('button')].find((candidate) => candidate.textContent === 'Undo')!
+  const details = host.querySelector('details')!
+  act(() => button.click())
+  expect(onClick).toHaveBeenCalledTimes(1)
+  expect(details.open).toBe(false)
+})
