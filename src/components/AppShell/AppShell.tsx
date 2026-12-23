@@ -10,6 +10,8 @@ type AppShellProps = {
   /** Content of the settings popup. When missing, there is no settings button. */
   settings?: ReactNode
   settingsLabel?: string
+  /** Buttons for the sidebar, above Settings and styled like it (e.g. one that opens a chat). Hidden on a phone. */
+  sidebarActions?: ReactNode
   /** How navigation looks on a phone: 'bar' (default) is a bottom bar; 'drawer' is a menu button that slides the navigation in from the left. */
   phoneNav?: 'bar' | 'drawer'
   /** Text for the menu button of the drawer. */
@@ -21,7 +23,7 @@ type AppShellProps = {
  * The page frame: sidebar with brand, navigation and settings on a wide screen;
  * a top bar plus a bottom navigation bar on a phone.
  */
-export function AppShell({ name, nav, settings, settingsLabel = 'Settings', phoneNav = 'bar', menuLabel = 'Menu', children }: AppShellProps) {
+export function AppShell({ name, nav, settings, settingsLabel = 'Settings', sidebarActions, phoneNav = 'bar', menuLabel = 'Menu', children }: AppShellProps) {
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -53,6 +55,7 @@ export function AppShell({ name, nav, settings, settingsLabel = 'Settings', phon
         <nav id="koi-nav" className="koi-nav" onClick={(event) => (event.target as HTMLElement).closest('a') && setMenuOpen(false)}>
           {nav}
         </nav>
+        {sidebarActions && <div className="koi-sidebar-actions">{sidebarActions}</div>}
         {settings && (
           <button className="koi-settings-button" onClick={() => setSettingsOpen(true)}>
             <span aria-hidden="true">⚙</span> {settingsLabel}

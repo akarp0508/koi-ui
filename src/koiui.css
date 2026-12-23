@@ -12,3 +12,5 @@
 @import './components/Layout/Layout.css';
 @import './components/ConfirmDialog/ConfirmDialog.css';
 @import './components/CopyField/CopyField.css';
+@import './components/Drawer/Drawer.css';
+@import './components/Chat/Chat.css';

@@ -1,0 +1,66 @@
+.koi-chat {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.koi-chat-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}
+
+.koi-chat-empty {
+  margin: auto;
+  color: var(--muted);
+  text-align: center;
+}
+
+.koi-chat-message {
+  max-width: 90%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.koi-chat-message[data-role='user'] {
+  align-self: flex-end;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.koi-chat-message[data-role='agent'] {
+  align-self: flex-start;
+  border: var(--border-width) solid var(--border);
+}
+
+.koi-chat-message[data-role='note'] {
+  align-self: flex-start;
+  padding: 0 var(--space-2);
+  color: var(--muted);
+  font-size: var(--font-s);
+}
+
+.koi-chat-input {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-top: var(--border-width) solid var(--border);
+}
+
+.koi-chat-input textarea {
+  width: 100%;
+  resize: none;
+}
+
+.koi-chat-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
