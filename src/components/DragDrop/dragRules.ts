@@ -9,6 +9,8 @@ export type Move = {
 }
 
 export type DockRules = {
+  /** Which way the dock's items are laid out and ordered. Default vertical. */
+  direction?: 'vertical' | 'horizontal'
   /** Item types the dock takes. Missing means every type. */
   accepts?: string[]
   /** Most items the dock holds. Missing means no limit. */
@@ -46,4 +48,18 @@ export function moveItem<Item>(
   destination.splice(Math.min(move.index, destination.length), 0, item)
   next[move.toDock] = destination
   return next
+}
+
+/** A dock near the pointer, for choosing which one takes the drop. `area` is its box size. */
+export type DockCandidate = { id: string; distance: number; area: number; accepts?: string[] }
+
+/**
+ * The dock that takes a drop: among the docks that accept the item's type, the nearest to the pointer, and
+ * on a tie the smallest (the innermost, when docks are nested). If none accepts it, the nearest one, so it
+ * can show that it refuses.
+ */
+export function chooseDock(candidates: DockCandidate[], type: string): string | undefined {
+  const takes = (candidate: DockCandidate) => !candidate.accepts || candidate.accepts.includes(type)
+  const pool = candidates.some(takes) ? candidates.filter(takes) : candidates
+  return [...pool].sort((a, b) => a.distance - b.distance || a.area - b.area)[0]?.id
 }

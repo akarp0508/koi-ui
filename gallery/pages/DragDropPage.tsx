@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Dock, DragDropProvider, DragHandle, Draggable, moveItem } from '../../src'
+import { Card as Panel, Dock, DragDropProvider, DragHandle, Draggable, moveItem } from '../../src'
 import { Example, Page } from '../Page'
 
 type Card = { id: string; type: 'task' | 'note'; title: string }
@@ -28,7 +28,17 @@ const LONG: Record<string, Card[]> = {
   done: [],
 }
 
+const BOARD_COLUMNS = ['todo', 'doing', 'done']
+const TITLES: Record<string, string> = { todo: 'To do', doing: 'Doing', done: 'Done' }
+
 export function DragDropPage() {
+  const [columnOrder, setColumnOrder] = useState(BOARD_COLUMNS)
+  const [boardCards, setBoardCards] = useState<Record<string, string[]>>({
+    todo: ['Write the plan', 'Order food', 'Clean the filter'],
+    doing: ['Build the gallery'],
+    done: [],
+  })
+
   const [lists, setLists] = useState(START)
   const [longLists, setLongLists] = useState(LONG)
   const [handle, setHandle] = useState(false)
@@ -38,6 +48,42 @@ export function DragDropPage() {
       title="Drag and drop"
       intro="Docks hold items; Draggables are picked up with a mouse or a finger. A dock can accept only some types and hold only so many. The app keeps the lists: the provider reports each move."
     >
+      <Example
+        title="Reorderable columns"
+        code={`<DragDropProvider onMove={onMove}>
+  <Dock id="board" direction="horizontal" accepts={['column']} min="10rem">
+    <Draggable id="todo" type="column" dock="board" handle>
+      <Card title="To do" leading={<DragHandle />}>
+        <Dock id="todo" accepts={['card']}>...cards...</Dock>
+      </Card>
+    </Draggable>
+  </Dock>
+</DragDropProvider>`}
+      >
+        <DragDropProvider
+          onMove={(move) => {
+            if (move.type === 'column') setColumnOrder(moveItem({ board: columnOrder }, move, (id) => id).board)
+            else setBoardCards(moveItem(boardCards, move, (title) => title))
+          }}
+        >
+          <Dock id="board" label="Board" direction="horizontal" accepts={['column']} min="10rem">
+            {columnOrder.map((id) => (
+              <Draggable key={id} id={id} type="column" dock="board" label={TITLES[id]} handle>
+                <Panel title={TITLES[id]} titleLevel={3} leading={<DragHandle label={`Move ${TITLES[id]}`} />}>
+                  <Dock id={id} label={TITLES[id]} accepts={['card']}>
+                    {boardCards[id].map((title) => (
+                      <Draggable key={title} id={title} type="card" dock={id}>
+                        <Panel tone="plain" onClick={() => {}}>{title}</Panel>
+                      </Draggable>
+                    ))}
+                  </Dock>
+                </Panel>
+              </Draggable>
+            ))}
+          </Dock>
+        </DragDropProvider>
+      </Example>
+
       <Example
         title="Board"
         code={`<DragDropProvider onMove={(move) => setLists(moveItem(lists, move, (card) => card.id))}>

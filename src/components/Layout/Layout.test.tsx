@@ -62,3 +62,9 @@ test('Stack fill adds the class that makes it as tall as its parent', () => {
   const host = render(<Stack fill><div /></Stack>)
   expect(host.querySelector('.koi-stack')?.classList.contains('koi-stack-fill')).toBe(true)
 })
+
+test('a card shows its leading element before the title', () => {
+  const host = render(<Card title="To do" leading={<span data-testid="grip" />}>content</Card>)
+  const row = host.querySelector('.koi-card-title')!
+  expect(row.firstElementChild?.getAttribute('data-testid')).toBe('grip')
+})

@@ -14,6 +14,8 @@ type StaticCard = CardBase & {
   titleLevel?: 2 | 3 | 4
   /** Buttons or links at the right end of the title row. */
   actions?: ReactNode
+  /** Something before the title, e.g. a DragHandle. */
+  leading?: ReactNode
   onClick?: undefined
 }
 
@@ -23,13 +25,14 @@ type ClickableCard = CardBase & {
   title?: undefined
   titleLevel?: undefined
   actions?: undefined
+  leading?: undefined
 }
 
 /**
  * A bordered surface that groups content. Give it an `onClick` and the whole card is a button
  * (keyboard, focus and hover included), e.g. a task that opens a dialog.
  */
-export function Card({ tone = 'surface', title, titleLevel = 3, actions, onClick, children }: StaticCard | ClickableCard) {
+export function Card({ tone = 'surface', title, titleLevel = 3, actions, leading, onClick, children }: StaticCard | ClickableCard) {
   const titleId = useId()
   const className = `koi-card koi-card-${tone}`
 
@@ -40,6 +43,7 @@ export function Card({ tone = 'surface', title, titleLevel = 3, actions, onClick
     <section className={className} aria-labelledby={title ? titleId : undefined}>
       {title && (
         <div className="koi-card-title">
+          {leading}
           <Heading level={titleLevel} id={titleId} actions={actions}>{title}</Heading>
         </div>
       )}
