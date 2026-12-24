@@ -10,6 +10,7 @@ import { LayoutPage } from './pages/LayoutPage'
 import { LogoPage } from './pages/LogoPage'
 import { MenuPage } from './pages/MenuPage'
 import { TabsPage } from './pages/TabsPage'
+import { DashboardPage } from './pages/DashboardPage'
 import { ModalPage } from './pages/ModalPage'
 import { ShellDemo } from './pages/ShellDemo'
 import { ShellPage } from './pages/ShellPage'
@@ -21,7 +22,7 @@ export type ThemeState = ReturnType<typeof useTheme>
 /** The gallery's pages, in menu order. Add a component here to get a menu entry. */
 const GROUPS = [
   { title: 'Foundations', pages: [['tokens', 'Tokens'], ['base', 'Base elements']] },
-  { title: 'Components', pages: [['button', 'Button'], ['chat', 'Drawer and Chat'], ['form', 'Form pieces'], ['data', 'Data display'], ['drag', 'Drag and drop'], ['layout', 'Layout'], ['logo', 'Logo and Brand'], ['menu', 'Menu'], ['modal', 'Modal'], ['tabs', 'Tabs'], ['theme-picker', 'Theme picker'], ['shell', 'App shell']] },
+  { title: 'Components', pages: [['button', 'Button'], ['chat', 'Drawer and Chat'], ['form', 'Form pieces'], ['data', 'Data display'], ['dashboard', 'Dashboard'], ['drag', 'Drag and drop'], ['layout', 'Layout'], ['logo', 'Logo and Brand'], ['menu', 'Menu'], ['modal', 'Modal'], ['tabs', 'Tabs'], ['theme-picker', 'Theme picker'], ['shell', 'App shell']] },
 ]
 
 /** The URL hash picks the page: #/tokens, #/modal, ... (#/demo is the example app inside the shell page). */
@@ -66,6 +67,7 @@ export function App() {
       {route === 'logo' && <LogoPage />}
       {route === 'menu' && <MenuPage />}
       {route === 'tabs' && <TabsPage />}
+      {route === 'dashboard' && <DashboardPage />}
       {route === 'modal' && <ModalPage />}
       {route === 'theme-picker' && <ThemePickerPage themeState={themeState} />}
       {route === 'shell' && <ShellPage theme={themeState.theme} />}

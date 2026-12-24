@@ -1,3 +1,5 @@
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+
 export type ChartPoint = { /** Shown in the tooltip, e.g. a date. */ x: string; y: number }
 
 type LineChartProps = {
@@ -6,43 +8,96 @@ type LineChartProps = {
   tone?: 'gain' | 'loss'
   /** What the chart shows, for screen readers. */
   label: string
-  /** Formats the lowest and highest value shown at the side. */
+  /** Formats the values shown at the side and in the tooltip. */
   format?: (y: number) => string
+  /** A second line, dashed and muted, on the same scale (e.g. what was paid in). One point per point of `points`. */
+  reference?: ChartPoint[]
+  /**
+   * Names of the lines, for the legend and the tooltip. With `difference` the tooltip also shows
+   * the line minus the reference under that name (e.g. "Gain").
+   */
+  names?: { line: string; reference?: string; difference?: string }
+  /** Fill the height of the parent (e.g. a DashboardItem) instead of the default 10rem. */
+  fill?: boolean
 }
 
 const WIDTH = 100
 const HEIGHT = 40
 
-/** A responsive line chart with a soft area under it. Fills the width of its parent. */
-export function LineChart({ points, tone, label, format = (y) => String(y) }: LineChartProps) {
+/**
+ * A responsive line chart with a soft area under it, and an optional dashed reference line.
+ * Pointing at it (or the arrow keys once it has focus) shows the values of that day in a tooltip.
+ */
+export function LineChart({ points, tone, label, format = (y) => String(y), reference, names, fill }: LineChartProps) {
+  const [active, setActive] = useState<number | null>(null)
+  const plot = useRef<HTMLDivElement>(null)
   if (points.length < 2) return <div className="koi-chart koi-chart-empty">Not enough data</div>
 
-  const values = points.map((point) => point.y)
+  const others = reference?.slice(0, points.length) ?? []
+  const values = [...points, ...others].map((point) => point.y)
   const low = Math.min(...values)
   const high = Math.max(...values)
   const span = high - low || 1
-  const coordinates = points.map((point, index) => [
-    (index / (points.length - 1)) * WIDTH,
-    HEIGHT - ((point.y - low) / span) * HEIGHT,
-  ])
-  const line = coordinates.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(' ')
+  const xOf = (index: number) => (index / (points.length - 1)) * WIDTH
+  const yOf = (y: number) => HEIGHT - ((y - low) / span) * HEIGHT
+  const lineOf = (series: ChartPoint[]) => series.map((point, index) => `${xOf(index).toFixed(2)},${yOf(point.y).toFixed(2)}`).join(' ')
+  const line = lineOf(points)
 
+  // The nearest point to the pointer, so the tooltip follows it along the line.
+  const pointAt = (event: PointerEvent) => {
+    const box = plot.current?.getBoundingClientRect()
+    if (!box || box.width === 0) return
+    const ratio = Math.min(1, Math.max(0, (event.clientX - box.left) / box.width))
+    setActive(Math.round(ratio * (points.length - 1)))
+  }
+  const step = (event: KeyboardEvent) => {
+    const moves: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, Home: -points.length, End: points.length }
+    if (!(event.key in moves)) return
+    event.preventDefault()
+    setActive((current) => Math.min(points.length - 1, Math.max(0, (current ?? points.length - 1) + moves[event.key])))
+  }
+
+  const shown = active === null ? null : { point: points[active], other: others[active] }
+  const className = ['koi-chart', tone && `koi-chart-${tone}`, fill && 'koi-chart-fill'].filter(Boolean).join(' ')
   return (
-    <figure className={['koi-chart', tone && `koi-chart-${tone}`].filter(Boolean).join(' ')}>
-      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" role="img" aria-label={label}>
-        <polygon className="koi-chart-area" points={`0,${HEIGHT} ${line} ${WIDTH},${HEIGHT}`} />
-        <polyline className="koi-chart-line" points={line} vectorEffect="non-scaling-stroke" />
-        {points.map((point, index) => (
-          <circle key={index} className="koi-chart-hit" cx={coordinates[index][0]} cy={coordinates[index][1]} r={1.2}>
-            <title>{`${point.x}: ${format(point.y)}`}</title>
-          </circle>
-        ))}
-      </svg>
+    <figure className={className}>
+      <div
+        ref={plot}
+        className="koi-chart-plot"
+        tabIndex={0}
+        aria-label={label}
+        onPointerMove={pointAt}
+        onPointerLeave={() => setActive(null)}
+        onKeyDown={step}
+        onBlur={() => setActive(null)}
+      >
+        <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" role="img" aria-label={label}>
+          <polygon className="koi-chart-area" points={`0,${HEIGHT} ${line} ${WIDTH},${HEIGHT}`} />
+          {others.length > 1 && <polyline className="koi-chart-reference" points={lineOf(others)} vectorEffect="non-scaling-stroke" />}
+          <polyline className="koi-chart-line" points={line} vectorEffect="non-scaling-stroke" />
+          {active !== null && <line className="koi-chart-guide" x1={xOf(active)} x2={xOf(active)} y1={0} y2={HEIGHT} vectorEffect="non-scaling-stroke" />}
+        </svg>
+        {shown && active !== null && (
+          // Kept inside the plot: it sits to the left of the guide in the right half.
+          <div className="koi-chart-tooltip" role="status" style={active > (points.length - 1) / 2 ? { right: `${100 - xOf(active)}%` } : { left: `${xOf(active)}%` }}>
+            <strong>{shown.point.x}</strong>
+            <span>{names?.line && `${names.line} `}{format(shown.point.y)}</span>
+            {shown.other && <span>{names?.reference && `${names.reference} `}{format(shown.other.y)}</span>}
+            {shown.other && names?.difference && <span>{names.difference} {format(shown.point.y - shown.other.y)}</span>}
+          </div>
+        )}
+      </div>
       <figcaption className="koi-chart-range">
         <span>{points[0].x}</span>
         <span>{format(low)} – {format(high)}</span>
         <span>{points[points.length - 1].x}</span>
       </figcaption>
+      {names && others.length > 1 && (
+        <div className="koi-chart-legend">
+          <span className="koi-chart-legend-line">{names.line}</span>
+          {names.reference && <span className="koi-chart-legend-reference">{names.reference}</span>}
+        </div>
+      )}
     </figure>
   )
 }

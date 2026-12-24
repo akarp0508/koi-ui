@@ -110,11 +110,82 @@
   color: var(--muted);
 }
 
+.koi-chart-plot {
+  position: relative;
+  height: 10rem;
+  border-radius: var(--radius-s);
+  touch-action: pan-y;
+}
+
+.koi-chart-plot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .koi-chart svg {
   display: block;
   width: 100%;
-  height: 10rem;
+  height: 100%;
   overflow: visible;
+}
+
+/* In a sized box (e.g. a DashboardItem) the plot takes the height left after the captions. */
+.koi-chart-fill {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.koi-chart-fill .koi-chart-plot {
+  flex: 1 1 auto;
+  min-height: 4rem;
+  height: auto;
+}
+
+.koi-chart-reference {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.koi-chart-guide {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.koi-chart-tooltip {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  margin: 0 var(--space-2);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--font-s);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.koi-chart-legend {
+  display: flex;
+  gap: var(--space-3);
+  color: var(--muted);
+  font-size: var(--font-s);
+}
+
+.koi-chart-legend-line::before {
+  content: '━ ';
+  color: var(--koi-chart-color, currentColor);
+}
+
+.koi-chart-legend-reference::before {
+  content: '╌ ';
 }
 
 .koi-chart-line {
@@ -152,4 +223,46 @@
 .koi-chart-empty {
   padding: var(--space-4);
   text-align: center;
+}
+
+/* Bars: one row per share, label | bar | text */
+.koi-bars {
+  display: grid;
+  grid-template-columns: minmax(4rem, max-content) 1fr auto;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.koi-bars li {
+  display: contents;
+}
+
+.koi-bars-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 14rem;
+}
+
+.koi-bars-track {
+  height: 0.5rem;
+  border-radius: var(--radius-s);
+  background: var(--border);
+  overflow: hidden;
+}
+
+.koi-bars-fill {
+  height: 100%;
+  border-radius: var(--radius-s);
+  background: var(--accent);
+}
+
+.koi-bars-text {
+  color: var(--muted);
+  font-size: var(--font-s);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
