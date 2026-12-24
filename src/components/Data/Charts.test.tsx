@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { expect, test } from 'vitest'
 import { Bars } from './Bars'
 import { LineChart } from './LineChart'
+import { StatTile, StatTiles } from './StatTile'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -37,4 +38,11 @@ test('bars are as long as their share, never past the track', () => {
   const fills = [...host.querySelectorAll<HTMLElement>('.koi-bars-fill')].map((fill) => fill.style.width)
   expect(fills).toEqual(['25%', '100%'])
   expect(host.querySelector('.koi-bars')?.textContent).toBe('Banks25%Odd140%')
+})
+
+test('a wide stat tile is marked so it can take the row on narrow screens', () => {
+  const host = render(<StatTiles><StatTile label="Total" value="1" wide /><StatTile label="Cash" value="2" /></StatTiles>)
+  const tiles = host.querySelectorAll('.koi-tile')
+  expect(tiles[0].classList.contains('koi-tile-wide')).toBe(true)
+  expect(tiles[1].classList.contains('koi-tile-wide')).toBe(false)
 })
