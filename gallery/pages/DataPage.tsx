@@ -19,15 +19,15 @@ const COLUMNS: Column<Pond>[] = [
 
 export function DataPage() {
   return (
-    <Page title="Data display" intro="StatTile shows a big number; Table lists rows and sorts when you click a header.">
+    <Page title="Data display" intro="StatTile shows a big number (a wide one takes the whole row on a phone); Table lists rows and sorts when you click a header.">
       <Example
         title="StatTile"
         code={`<StatTiles>
-  <StatTile label="Total value" value="12 480 €" change="+3.2% this month" tone="gain" />
+  <StatTile label="Total value" value="12 480 €" change="+3.2% this month" tone="gain" wide />
 </StatTiles>`}
       >
         <StatTiles>
-          <StatTile label="Total value" value="12 480 €" change="+3.2% this month" tone="gain" />
+          <StatTile label="Total value" value="12 480 €" change="+3.2% this month" tone="gain" wide />
           <StatTile label="Open tasks" value="7" />
           <StatTile label="Balance" value="-320 €" change="+5% vs last month" tone="loss" changeTone="gain" />
           <StatTile label="Overdue" value="3" change="-2 since Monday" tone="loss" />
