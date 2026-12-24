@@ -1,0 +1,49 @@
+.koi-tabs-list {
+  display: flex;
+  gap: var(--space-1);
+  border-bottom: var(--border-width) solid var(--border);
+  /* Too many tabs for the width: the row scrolls sideways instead of wrapping */
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.koi-tab {
+  position: relative;
+  flex: none;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.koi-tab:hover {
+  color: var(--text);
+}
+
+.koi-tab[aria-selected='true'] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* The chosen tab's bar, in the brand colour like NavItem's active bar, rounded at its ends */
+.koi-tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  left: var(--space-2);
+  right: var(--space-2);
+  bottom: 0;
+  height: 3px;
+  background: var(--brand);
+  border-radius: var(--radius-pill);
+}
+
+.koi-tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.koi-tabs-panel {
+  padding-top: var(--space-4);
+}
