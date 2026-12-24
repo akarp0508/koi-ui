@@ -1,9 +1,8 @@
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
-import { expect, test, vi } from 'vitest'
-import { Bars } from '../Data/Bars'
-import { LineChart } from '../Data/LineChart'
-import { Dashboard } from './Dashboard'
+import { expect, test } from 'vitest'
+import { Bars } from './Bars'
+import { LineChart } from './LineChart'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -15,28 +14,6 @@ function render(element: React.ReactNode) {
 }
 
 const press = (element: Element, key: string) => act(() => { element.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true })) })
-
-test('a block spans its size, and the arrow keys on its handle resize it within the limits', () => {
-  const onResize = vi.fn()
-  const host = render(
-    <Dashboard
-      items={[{ id: 'chart', label: 'Chart', size: { w: 8, h: 5 }, content: <p>chart</p> }]}
-      sizes={{ chart: { w: 12, h: 5 } }}
-      onResize={onResize}
-    />,
-  )
-  const item = host.querySelector<HTMLElement>('.koi-dashboard-item')!
-  expect(item.style.getPropertyValue('--koi-dashboard-w')).toBe('12') // the saved size wins over the default
-  const handle = host.querySelector('.koi-dashboard-handle')!
-  expect(handle.getAttribute('aria-label')).toContain('Resize Chart: 12 of 12 columns, 5 rows')
-
-  press(handle, 'ArrowRight') // already full width: nothing changes
-  expect(onResize).not.toHaveBeenCalled()
-  press(handle, 'ArrowLeft')
-  expect(onResize).toHaveBeenLastCalledWith('chart', { w: 11, h: 5 })
-  press(handle, 'ArrowDown')
-  expect(onResize).toHaveBeenLastCalledWith('chart', { w: 12, h: 6 })
-})
 
 test('a line chart draws the dashed reference and shows both values in its tooltip', () => {
   const host = render(
