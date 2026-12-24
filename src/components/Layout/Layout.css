@@ -108,3 +108,16 @@
 .koi-card-title > .koi-heading-row {
   flex: 1;
 }
+
+/* A filling Stack in a Card takes the height left under the title, and a filling chart in a Stack the height left by its siblings,
+   so a chart in a sized block (e.g. a ResizableRow) grows and shrinks without pushing the rest out. */
+.koi-card > .koi-stack-fill {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+}
+
+.koi-stack > .koi-chart-fill {
+  flex: 1 1 auto;
+  height: auto;
+}
