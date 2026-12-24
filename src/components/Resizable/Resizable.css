@@ -1,0 +1,109 @@
+/* ResizableRow: one or two blocks, a split bar between them and a height bar under the row */
+.koi-resizable {
+  --koi-resizable-bar: var(--space-4);
+  container-type: inline-size;
+}
+
+.koi-resizable-row {
+  display: flex;
+  align-items: stretch;
+  min-height: 0;
+}
+
+.koi-resizable-pane {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.koi-resizable-first {
+  flex: 1 1 0;
+}
+
+/* With two blocks the first takes its share of the width left after the bar. */
+.koi-resizable-split-bar + .koi-resizable-second {
+  flex: 1 1 0;
+}
+
+.koi-resizable-row:has(.koi-resizable-split-bar) > .koi-resizable-first {
+  flex: 0 0 calc((100% - var(--koi-resizable-bar)) * var(--koi-resizable-split));
+}
+
+/* A block (usually a Card) fills its part and scrolls inside when taller. */
+.koi-resizable-pane > :first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* The bars are the gaps between blocks; a thin line shows on hover, focus and while dragging. */
+.koi-resizable-bar {
+  position: relative;
+  flex: 0 0 var(--koi-resizable-bar);
+  touch-action: none;
+}
+
+.koi-resizable-split-bar {
+  cursor: col-resize;
+}
+
+.koi-resizable-height-bar {
+  height: var(--koi-resizable-bar);
+  cursor: row-resize;
+}
+
+.koi-resizable-bar::after {
+  content: '';
+  position: absolute;
+  border-radius: var(--radius-s);
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.koi-resizable-split-bar::after {
+  inset: 0 calc(50% - 1px);
+}
+
+.koi-resizable-height-bar::after {
+  inset: calc(50% - 1px) 0;
+}
+
+.koi-resizable-bar:hover::after,
+.koi-resizable-bar:focus-visible::after,
+.koi-resizable-dragging .koi-resizable-bar::after {
+  opacity: 0.6;
+}
+
+.koi-resizable-bar:focus-visible {
+  outline: none;
+}
+
+/* No text selection while dragging. */
+.koi-resizable-dragging {
+  user-select: none;
+}
+
+/* Narrow screens: blocks one under the other at their own height; nothing to resize. */
+@container (max-width: 40rem) {
+  .koi-resizable-row {
+    flex-direction: column;
+    gap: var(--koi-resizable-bar);
+    height: auto !important;
+  }
+
+  .koi-resizable-row > .koi-resizable-pane {
+    flex: 0 0 auto !important;
+  }
+
+  .koi-resizable-bar {
+    display: none;
+  }
+
+  .koi-resizable-height-bar {
+    display: block;
+    cursor: default;
+    pointer-events: none;
+  }
+}
