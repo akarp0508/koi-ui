@@ -10,6 +10,7 @@ test('a button with an icon keeps its label (for screen readers) next to the hid
   act(() => createRoot(host).render(<Button icon="+">Add transaction</Button>))
   const button = host.querySelector('button')!
   expect(button.classList.contains('koi-button-with-icon')).toBe(true)
-  expect(button.querySelector('.koi-button-icon')?.getAttribute('aria-hidden')).toBe('true')
+  expect(button.querySelector('.koi-button-glyph')?.getAttribute('aria-hidden')).toBe('true')
+  expect(button.classList.contains('koi-button-icon')).toBe(false) // the icon-only variant's class, which turns text grey
   expect(button.querySelector('.koi-button-label')?.textContent).toBe('Add transaction')
 })

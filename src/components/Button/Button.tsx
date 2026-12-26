@@ -15,7 +15,7 @@ export function Button({ variant = 'default', size = 'default', className, type 
     <button {...props} type={type} className={classes.filter(Boolean).join(' ')}>
       {icon === undefined ? children : (
         <>
-          <span className="koi-button-icon" aria-hidden="true">{icon}</span>
+          <span className="koi-button-glyph" aria-hidden="true">{icon}</span>
           <span className="koi-button-label">{children}</span>
         </>
       )}
