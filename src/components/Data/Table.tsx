@@ -1,4 +1,6 @@
 import { useState, type ReactNode } from 'react'
+import { Button } from '../Button/Button'
+import { Select } from '../Form/controls'
 import { List, type ListItem } from './List'
 
 export type Column<Row> = {
@@ -41,10 +43,12 @@ type TableProps<Row> = {
   onRowClick?: (row: Row) => void
   /** On a narrow screen (under 40rem), shows the rows as a two-line List laid out like this instead of the table. */
   narrow?: (row: Row) => ListItem
+  /** The label of the sort picker above the narrow List (default "Sort by"). */
+  sortLabel?: string
 }
 
 /** A table whose columns sort when their header is clicked. */
-export function Table<Row>({ columns, rows, rowKey, onRowClick, narrow }: TableProps<Row>) {
+export function Table<Row>({ columns, rows, rowKey, onRowClick, narrow, sortLabel = 'Sort by' }: TableProps<Row>) {
   const [sort, setSort] = useState<Sort>()
   const table = (
     <div className="koi-table-scroll">
@@ -93,6 +97,25 @@ export function Table<Row>({ columns, rows, rowKey, onRowClick, narrow }: TableP
   return (
     <div className="koi-table-responsive">
       {table}
+      {/* The List has no headers to click, so a picker sorts it; it shares the table's sort. */}
+      <div className="koi-list-sort">
+        <Select
+          aria-label={sortLabel}
+          value={sort?.key ?? ''}
+          onChange={(event) => setSort(event.target.value ? { key: event.target.value, direction: sort?.direction ?? 'asc' } : undefined)}
+        >
+          <option value="">{sortLabel}…</option>
+          {columns.filter((column) => column.label).map((column) => <option key={column.key} value={column.key}>{column.label}</option>)}
+        </Select>
+        <Button
+          size="small"
+          disabled={!sort}
+          aria-label={sort?.direction === 'desc' ? 'descending' : 'ascending'}
+          onClick={() => sort && setSort({ ...sort, direction: sort.direction === 'asc' ? 'desc' : 'asc' })}
+        >
+          {sort?.direction === 'desc' ? '▼' : '▲'}
+        </Button>
+      </div>
       <List rows={sortRows(rows, sort)} rowKey={rowKey} item={narrow} onRowClick={onRowClick} />
     </div>
   )

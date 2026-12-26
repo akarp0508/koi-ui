@@ -83,3 +83,19 @@ test('a Table with a narrow layout also draws its rows as a List, in the same or
   expect(host.querySelector('.koi-table-responsive table')).not.toBeNull()
   expect(host.querySelectorAll('.koi-list-note-detail')).toHaveLength(1) // only the row that has a third line
 })
+
+test('the sort picker above a narrow List sorts it, and the arrow flips the direction', () => {
+  const rows = [{ name: 'Koi', count: 3 }, { name: 'Carp', count: 1 }, { name: 'Tench', count: 2 }]
+  const host = render(
+    <Table columns={[{ key: 'name', label: 'Name' }, { key: 'count', label: 'Count', numeric: true }]} rows={rows} rowKey={(row) => row.name} narrow={(row) => ({ title: row.name })} sortLabel="Sort" />,
+  )
+  const names = () => [...host.querySelectorAll('.koi-list-title')].map((title) => title.textContent)
+  const select = host.querySelector<HTMLSelectElement>('.koi-list-sort select')!
+  act(() => {
+    select.value = 'count'
+    select.dispatchEvent(new Event('change', { bubbles: true }))
+  })
+  expect(names()).toEqual(['Carp', 'Tench', 'Koi'])
+  act(() => host.querySelector<HTMLButtonElement>('.koi-list-sort button')!.click())
+  expect(names()).toEqual(['Koi', 'Tench', 'Carp'])
+})

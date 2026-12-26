@@ -301,6 +301,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* The text gets a fixed width (room for "100.0%"), so the bars of a column or list line up. */
+.koi-meter > :first-child {
+  min-width: 3.4em;
+  text-align: right;
+}
+
 .koi-meter-track {
   display: block;
   width: 4rem;
@@ -371,8 +377,15 @@
   container-type: inline-size;
 }
 
-.koi-table-responsive > .koi-list {
+.koi-table-responsive > .koi-list,
+.koi-table-responsive > .koi-list-sort {
   display: none;
+}
+
+.koi-list-sort {
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
 }
 
 @container (max-width: 40rem) {
@@ -382,6 +395,10 @@
 
   .koi-table-responsive > .koi-list {
     display: block;
+  }
+
+  .koi-table-responsive > .koi-list-sort {
+    display: flex;
   }
 }
 
