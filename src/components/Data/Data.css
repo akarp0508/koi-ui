@@ -301,10 +301,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* The text gets a fixed width (room for "100.0%"), so the bars of a column or list line up. */
+/* The text gets a fixed width (room for "14.7%"), so the bars of a column or list line up. */
 .koi-meter > :first-child {
-  min-width: 3.4em;
-  text-align: right;
+  min-width: 3.2em;
 }
 
 .koi-meter-track {
@@ -377,15 +376,8 @@
   container-type: inline-size;
 }
 
-.koi-table-responsive > .koi-list,
-.koi-table-responsive > .koi-list-sort {
+.koi-table-responsive > .koi-list {
   display: none;
-}
-
-.koi-list-sort {
-  align-items: center;
-  gap: var(--space-2);
-  margin-bottom: var(--space-2);
 }
 
 @container (max-width: 40rem) {
@@ -395,10 +387,6 @@
 
   .koi-table-responsive > .koi-list {
     display: block;
-  }
-
-  .koi-table-responsive > .koi-list-sort {
-    display: flex;
   }
 }
 
@@ -432,4 +420,23 @@
 
 .koi-level-neutral > .koi-level-on {
   background: var(--muted);
+}
+
+/* SortPicker: a slim select and direction button, only where a Table shows as a List (phones) */
+.koi-sort-picker {
+  display: none;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.koi-sort-picker select,
+.koi-sort-picker button {
+  padding: 0.1rem var(--space-2);
+  font-size: var(--font-s);
+}
+
+@media (max-width: 40rem) {
+  .koi-sort-picker {
+    display: inline-flex;
+  }
 }

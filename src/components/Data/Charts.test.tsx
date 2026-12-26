@@ -1,11 +1,12 @@
-import { act } from 'react'
+import { act, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { expect, test } from 'vitest'
 import { Bars } from './Bars'
 import { LineChart } from './LineChart'
 import { Level } from './Level'
 import { Meter } from './Meter'
-import { Table } from './Table'
+import { SortPicker } from './SortPicker'
+import { Table, type Column, type Sort } from './Table'
 import { StatTile, StatTiles } from './StatTile'
 import { Toned } from './Toned'
 
@@ -84,18 +85,27 @@ test('a Table with a narrow layout also draws its rows as a List, in the same or
   expect(host.querySelectorAll('.koi-list-note-detail')).toHaveLength(1) // only the row that has a third line
 })
 
-test('the sort picker above a narrow List sorts it, and the arrow flips the direction', () => {
+test('a SortPicker shares its sort with the Table it belongs to', () => {
   const rows = [{ name: 'Koi', count: 3 }, { name: 'Carp', count: 1 }, { name: 'Tench', count: 2 }]
-  const host = render(
-    <Table columns={[{ key: 'name', label: 'Name' }, { key: 'count', label: 'Count', numeric: true }]} rows={rows} rowKey={(row) => row.name} narrow={(row) => ({ title: row.name })} sortLabel="Sort" />,
-  )
+  const columns: Column<(typeof rows)[number]>[] = [{ key: 'name', label: 'Name' }, { key: 'count', label: 'Count', numeric: true }]
+  function Sorted() {
+    const [sort, setSort] = useState<Sort>()
+    return (
+      <>
+        <SortPicker columns={columns} sort={sort} onChange={setSort} label="Sort" />
+        <Table columns={columns} rows={rows} rowKey={(row) => row.name} narrow={(row) => ({ title: row.name })} sort={sort} onSortChange={setSort} />
+      </>
+    )
+  }
+  const host = render(<Sorted />)
   const names = () => [...host.querySelectorAll('.koi-list-title')].map((title) => title.textContent)
-  const select = host.querySelector<HTMLSelectElement>('.koi-list-sort select')!
+  const select = host.querySelector<HTMLSelectElement>('.koi-sort-picker select')!
   act(() => {
     select.value = 'count'
     select.dispatchEvent(new Event('change', { bubbles: true }))
   })
   expect(names()).toEqual(['Carp', 'Tench', 'Koi'])
-  act(() => host.querySelector<HTMLButtonElement>('.koi-list-sort button')!.click())
+  act(() => host.querySelector<HTMLButtonElement>('.koi-sort-picker button')!.click())
   expect(names()).toEqual(['Koi', 'Tench', 'Carp'])
+  expect(host.querySelector('th[aria-sort="descending"]')?.textContent).toContain('Count') // the table shows the same sort
 })

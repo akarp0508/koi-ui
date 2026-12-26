@@ -1,6 +1,4 @@
 import { useState, type ReactNode } from 'react'
-import { Button } from '../Button/Button'
-import { Select } from '../Form/controls'
 import { List, type ListItem } from './List'
 
 export type Column<Row> = {
@@ -13,7 +11,8 @@ export type Column<Row> = {
   render?: (row: Row) => ReactNode
 }
 
-type Sort = { key: string; direction: 'asc' | 'desc' } | undefined
+/** Which column a Table is sorted by, if any. */
+export type Sort = { key: string; direction: 'asc' | 'desc' } | undefined
 
 /** The next click on a header: ascending, then descending, then unsorted. */
 export function nextSort(current: Sort, key: string): Sort {
@@ -43,13 +42,16 @@ type TableProps<Row> = {
   onRowClick?: (row: Row) => void
   /** On a narrow screen (under 40rem), shows the rows as a two-line List laid out like this instead of the table. */
   narrow?: (row: Row) => ListItem
-  /** The label of the sort picker above the narrow List (default "Sort by"). */
-  sortLabel?: string
+  /** The sort, when the app keeps it (e.g. to share it with a SortPicker); without it the Table keeps its own. */
+  sort?: Sort
+  onSortChange?: (sort: Sort) => void
 }
 
 /** A table whose columns sort when their header is clicked. */
-export function Table<Row>({ columns, rows, rowKey, onRowClick, narrow, sortLabel = 'Sort by' }: TableProps<Row>) {
-  const [sort, setSort] = useState<Sort>()
+export function Table<Row>({ columns, rows, rowKey, onRowClick, narrow, sort: givenSort, onSortChange }: TableProps<Row>) {
+  const [ownSort, setOwnSort] = useState<Sort>()
+  const sort = onSortChange ? givenSort : ownSort
+  const setSort = onSortChange ?? setOwnSort
   const table = (
     <div className="koi-table-scroll">
       <table>
@@ -97,25 +99,6 @@ export function Table<Row>({ columns, rows, rowKey, onRowClick, narrow, sortLabe
   return (
     <div className="koi-table-responsive">
       {table}
-      {/* The List has no headers to click, so a picker sorts it; it shares the table's sort. */}
-      <div className="koi-list-sort">
-        <Select
-          aria-label={sortLabel}
-          value={sort?.key ?? ''}
-          onChange={(event) => setSort(event.target.value ? { key: event.target.value, direction: sort?.direction ?? 'asc' } : undefined)}
-        >
-          <option value="">{sortLabel}…</option>
-          {columns.filter((column) => column.label).map((column) => <option key={column.key} value={column.key}>{column.label}</option>)}
-        </Select>
-        <Button
-          size="small"
-          disabled={!sort}
-          aria-label={sort?.direction === 'desc' ? 'descending' : 'ascending'}
-          onClick={() => sort && setSort({ ...sort, direction: sort.direction === 'asc' ? 'desc' : 'asc' })}
-        >
-          {sort?.direction === 'desc' ? '▼' : '▲'}
-        </Button>
-      </div>
       <List rows={sortRows(rows, sort)} rowKey={rowKey} item={narrow} onRowClick={onRowClick} />
     </div>
   )
