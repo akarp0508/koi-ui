@@ -75,10 +75,12 @@ test('a Table with a narrow layout also draws its rows as a List, in the same or
       columns={[{ key: 'name', label: 'Name' }, { key: 'count', label: 'Count', numeric: true }]}
       rows={rows}
       rowKey={(row) => row.name}
-      narrow={(row) => ({ title: row.name, value: row.count, subtitle: 'fish' })}
+      narrow={(row) => ({ title: row.name, value: row.count, subtitle: 'fish', note: row.name === 'Koi' ? 'pond A' : undefined })}
     />,
   )
   const items = [...host.querySelectorAll('.koi-list li')].map((li) => li.querySelector('.koi-list-title')?.textContent)
   expect(items).toEqual(['Koi', 'Carp'])
   expect(host.querySelector('.koi-table-responsive table')).not.toBeNull()
+  expect(host.querySelectorAll('.koi-list-note-detail')).toHaveLength(1) // only the row that has a third line
+  expect(host.querySelectorAll('.koi-list-note')).toHaveLength(1) // only the row that has one
 })

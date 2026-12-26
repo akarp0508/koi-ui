@@ -354,11 +354,20 @@
   font-size: var(--font-s);
 }
 
+.koi-list-note {
+  grid-column: 1 / -1;
+}
+
 .koi-list-detail {
   font-size: var(--font-s);
   font-variant-numeric: tabular-nums;
   text-align: right;
   white-space: nowrap;
+}
+
+/* The third line's right side is secondary, like the subtitle. */
+.koi-list-note-detail {
+  color: var(--muted);
 }
 
 /* A Table with a narrow layout: the table on wide screens, the List under 40rem */
