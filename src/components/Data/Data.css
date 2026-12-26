@@ -354,10 +354,6 @@
   font-size: var(--font-s);
 }
 
-.koi-list-note {
-  grid-column: 1 / -1;
-}
-
 .koi-list-detail {
   font-size: var(--font-s);
   font-variant-numeric: tabular-nums;

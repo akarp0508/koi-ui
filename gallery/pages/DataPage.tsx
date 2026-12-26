@@ -63,7 +63,8 @@ export function DataPage() {
           narrow={(row) => ({
             title: <>{row.name} <Level level={row.status === 'Active' ? 1 : 3} tone={row.status === 'Active' ? 'gain' : 'loss'} label={row.status} /></>,
             subtitle: row.status,
-            note: row.count > 10 ? 'busy pond' : undefined,
+            note: row.count > 10 ? 'busy' : undefined,
+            noteDetail: row.count > 10 ? 'since spring' : undefined,
             value: row.count,
             detail: <Toned tone={row.status === 'Active' ? 'gain' : 'loss'}>fish</Toned>,
           })}
