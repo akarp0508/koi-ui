@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { List, type ListItem } from './List'
 
 export type Column<Row> = {
   /** Which property of the row this column shows and sorts by. */
@@ -38,13 +39,14 @@ type TableProps<Row> = {
   rowKey: (row: Row) => string | number
   /** Makes rows clickable (and reachable with the keyboard). */
   onRowClick?: (row: Row) => void
+  /** On a narrow screen (under 40rem), shows the rows as a two-line List laid out like this instead of the table. */
+  narrow?: (row: Row) => ListItem
 }
 
 /** A table whose columns sort when their header is clicked. */
-export function Table<Row>({ columns, rows, rowKey, onRowClick }: TableProps<Row>) {
+export function Table<Row>({ columns, rows, rowKey, onRowClick, narrow }: TableProps<Row>) {
   const [sort, setSort] = useState<Sort>()
-
-  return (
+  const table = (
     <div className="koi-table-scroll">
       <table>
         <thead>
@@ -84,6 +86,14 @@ export function Table<Row>({ columns, rows, rowKey, onRowClick }: TableProps<Row
           ))}
         </tbody>
       </table>
+    </div>
+  )
+  if (!narrow) return table
+  // Both are drawn and CSS shows the one that fits the width, so it also works before any measuring (and in tests).
+  return (
+    <div className="koi-table-responsive">
+      {table}
+      <List rows={sortRows(rows, sort)} rowKey={rowKey} item={narrow} onRowClick={onRowClick} />
     </div>
   )
 }

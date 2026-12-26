@@ -1,4 +1,4 @@
-import { Chip, Meter, StatTile, StatTiles, Table, Toned, type Column } from '../../src'
+import { Chip, Level, Meter, StatTile, StatTiles, Table, Toned, type Column } from '../../src'
 import { Example, Page } from '../Page'
 
 type Pond = { name: string; status: string; count: number }
@@ -47,6 +47,33 @@ export function DataPage() {
           <Chip tone="loss">-2%</Chip>
           <Chip tone="warning">stale</Chip>
           <Chip>Neutral</Chip>
+        </div>
+      </Example>
+
+      <Example
+        title="Table that turns into a list on a phone"
+        code={`<Table columns={columns} rows={rows} rowKey={(row) => row.name}
+  narrow={(row) => ({ title: row.name, subtitle: row.status, value: row.count, detail: 'fish' })} />`}
+      >
+        <p>Make the window narrower than 40rem to see the list.</p>
+        <Table
+          columns={COLUMNS}
+          rows={PONDS}
+          rowKey={(row) => row.name}
+          narrow={(row) => ({
+            title: <>{row.name} <Level level={row.status === 'Active' ? 1 : 3} tone={row.status === 'Active' ? 'gain' : 'loss'} label={row.status} /></>,
+            subtitle: row.status,
+            value: row.count,
+            detail: <Toned tone={row.status === 'Active' ? 'gain' : 'loss'}>fish</Toned>,
+          })}
+        />
+      </Example>
+
+      <Example title="Level" code={'<Level level={2} tone="warning" label="medium risk" />'}>
+        <div className="row">
+          <Level level={1} tone="gain" label="low risk" /> low
+          <Level level={2} tone="warning" label="medium risk" /> medium
+          <Level level={3} tone="loss" label="high risk" /> high
         </div>
       </Example>
 
