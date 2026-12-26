@@ -6,6 +6,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     lib: { entry: 'src/lib.ts', formats: ['es'], fileName: 'index', cssFileName: 'koi-ui' },
-    rollupOptions: { external: ['react', 'react-dom', 'react/jsx-runtime'] },
+    // react-markdown and remark-gfm are dependencies: the app installs them, so its bundler keeps one copy.
+    rollupOptions: { external: ['react', 'react-dom', 'react/jsx-runtime', 'react-markdown', 'remark-gfm'] },
   },
 })

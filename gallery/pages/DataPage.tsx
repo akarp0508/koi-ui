@@ -1,4 +1,4 @@
-import { CandleChart, Chip, Level, Meter, StatTile, StatTiles, Table, Toned, type Column } from '../../src'
+import { CandleChart, Chip, Level, Markdown, Meter, StatTile, StatTiles, Table, Toned, type Column } from '../../src'
 import { Example, Page } from '../Page'
 
 // Sixty made-up trading days that drift up and down, for the candle chart.
@@ -99,6 +99,9 @@ export function DataPage() {
 
       <Example title="Candle chart" code={'<CandleChart label="Price" candles={days} reference={{ value: 98, name: "Avg cost" }} />'}>
         <CandleChart label="Price" candles={CANDLES} format={(y) => y.toFixed(2)} reference={{ value: 98, name: 'Avg cost' }} />
+      </Example>
+      <Example title="Markdown" code={'<Markdown>{note}</Markdown>'}>
+        <Markdown>{'## Plan\n\n- buy below **200**\n- [x] dividend in July\n\n> Keep it boring.\n\n`code` and a [link](https://example.com)'}</Markdown>
       </Example>
       <Example title="Table with clickable rows and custom cells">
         <Table

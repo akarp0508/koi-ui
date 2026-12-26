@@ -1,0 +1,40 @@
+/* Text written by people: even spacing between blocks, and headings small enough to sit inside a card. */
+.koi-markdown > * {
+  margin: 0 0 var(--space-3);
+}
+
+.koi-markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.koi-markdown h1,
+.koi-markdown h2 {
+  font-size: var(--font-l);
+}
+
+.koi-markdown h3,
+.koi-markdown h4 {
+  font-size: var(--font-m);
+}
+
+.koi-markdown ul,
+.koi-markdown ol {
+  padding-left: var(--space-5);
+}
+
+.koi-markdown li + li {
+  margin-top: var(--space-1);
+}
+
+.koi-markdown blockquote {
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--border);
+  color: var(--muted);
+}
+
+.koi-markdown pre {
+  padding: var(--space-3);
+  overflow-x: auto;
+  border-radius: var(--radius-s);
+  background: var(--bg); /* a card is --surface, so code stands out on it */
+}
