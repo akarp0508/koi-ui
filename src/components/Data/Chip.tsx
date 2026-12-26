@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 
 type ChipProps = {
   /** gain: lime, loss: orange, neutral: a quiet outline. */
-  tone?: 'gain' | 'loss' | 'neutral'
+  tone?: 'gain' | 'loss' | 'warning' | 'neutral'
   children: ReactNode
 }
 

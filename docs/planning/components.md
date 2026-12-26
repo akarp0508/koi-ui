@@ -21,6 +21,7 @@ Run `npm run gallery` to see each one on its own page.
 
 12. **Charts and bars**: `LineChart` takes an optional `reference` line (dashed, muted, same scale, e.g. money paid in) with `names` for the legend and tooltip (`difference` adds line minus reference); pointing at the chart, or the arrow keys once it has focus, shows a tooltip for that point; `fill` makes it as tall as its parent. `Bars`: one row per item, label, a bar as long as its share (0 to 1) and a text at the end.
 13. **ResizableRow**: one block, or two side by side, resized smoothly by the user (no grid, nothing moves around): drag the bar between two blocks to move the split (20% to 80%), or the bar under the row to change its height; double-click a bar to reset it; with focus, the arrow keys move it. The bars are the gaps between blocks and show a thin accent line on hover, focus and while dragging. Blocks fill their part and scroll inside. The app keeps the values (`split`/`onSplitChange`, `height`/`onHeightChange`). Narrower than 40rem the blocks stack at their own height.
+14. **Toned and Meter, warning Chip**: `Toned` is inline text in the gain, loss or warning colour (e.g. an amount in a table cell); `Meter` is one small bar with its text for a single share in a tight spot (Bars is for a list). Chip gains a `warning` tone (amber brand fill, ink text) for things like a stale value.
 
 ## Proposed (not built)
 
