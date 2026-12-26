@@ -440,3 +440,21 @@
     display: inline-flex;
   }
 }
+
+/* CandleChart: green when the day closed higher than it opened, red when lower. */
+.koi-candle-up {
+  color: var(--gain);
+}
+
+.koi-candle-down {
+  color: var(--loss);
+}
+
+.koi-candle-body {
+  fill: currentColor;
+}
+
+.koi-candle-wick {
+  stroke: currentColor;
+  stroke-width: 1;
+}
