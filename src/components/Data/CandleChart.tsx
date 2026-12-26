@@ -13,6 +13,8 @@ type CandleChartProps = {
   reference?: { value: number; name: string }
   /** The tooltip's words, for apps in another language. */
   names?: { open: string; high: string; low: string; close: string }
+  /** Fill the height of the parent (e.g. a ResizableRow) instead of the default 10rem. */
+  fill?: boolean
 }
 
 const WIDTH = 100
@@ -63,7 +65,7 @@ function useWidth(element: React.RefObject<HTMLDivElement | null>) {
  * and red when lower, and a thin wick for the day's high and low. Pointing at a candle (or the
  * arrow keys once it has focus) shows that day's prices.
  */
-export function CandleChart({ candles, label, format = (y) => String(y), reference, names = { open: 'Open', high: 'High', low: 'Low', close: 'Close' } }: CandleChartProps) {
+export function CandleChart({ candles, label, format = (y) => String(y), reference, names = { open: 'Open', high: 'High', low: 'Low', close: 'Close' }, fill }: CandleChartProps) {
   const [active, setActive] = useState<number | null>(null)
   const plot = useRef<HTMLDivElement>(null)
   const width = useWidth(plot)
@@ -93,7 +95,7 @@ export function CandleChart({ candles, label, format = (y) => String(y), referen
 
   const day = active === null ? null : shown[Math.min(active, shown.length - 1)]
   return (
-    <figure className="koi-chart">
+    <figure className={fill ? 'koi-chart koi-chart-fill' : 'koi-chart'}>
       <div
         ref={plot}
         className="koi-chart-plot"

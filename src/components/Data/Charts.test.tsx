@@ -118,6 +118,7 @@ test('a candle chart colours each day by its direction and shows its prices on t
   expect([...host.querySelectorAll('g')].map((candle) => candle.getAttribute('class'))).toEqual(['koi-candle-up', 'koi-candle-down'])
   expect(host.querySelector('.koi-chart-reference')).not.toBeNull()
   expect(host.querySelector('.koi-chart-legend')?.textContent).toBe('Avg cost 9')
+  expect(host.querySelector('.koi-chart-fill')).toBeNull() // only with fill
   press(host.querySelector('.koi-chart-plot')!, 'End')
   expect(host.querySelector('.koi-chart-tooltip')?.textContent).toBe('2026-10-06Open 12High 13Low 10Close 11')
 })
