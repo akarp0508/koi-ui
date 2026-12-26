@@ -3,7 +3,9 @@ import { createRoot } from 'react-dom/client'
 import { expect, test } from 'vitest'
 import { Bars } from './Bars'
 import { LineChart } from './LineChart'
+import { Meter } from './Meter'
 import { StatTile, StatTiles } from './StatTile'
+import { Toned } from './Toned'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -45,4 +47,13 @@ test('a wide stat tile is marked so it can take the row on narrow screens', () =
   const tiles = host.querySelectorAll('.koi-tile')
   expect(tiles[0].classList.contains('koi-tile-wide')).toBe(true)
   expect(tiles[1].classList.contains('koi-tile-wide')).toBe(false)
+})
+
+test('Toned colours its text and Meter draws its share, kept between 0 and 1', () => {
+  const host = render(<><Toned tone="loss">-5</Toned><Meter share={0.25} text="25%" /><Meter share={3} text="300%" /></>)
+  expect(host.querySelector('.koi-toned-loss')?.textContent).toBe('-5')
+  const fills = host.querySelectorAll<HTMLElement>('.koi-meter .koi-bars-fill')
+  expect(fills[0].style.width).toBe('25%')
+  expect(fills[1].style.width).toBe('100%')
+  expect(host.querySelector('.koi-meter')?.textContent).toContain('25%')
 })

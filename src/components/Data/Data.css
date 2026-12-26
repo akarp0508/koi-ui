@@ -107,6 +107,11 @@
   color: var(--koi-ink);
 }
 
+.koi-chip-warning {
+  background: var(--koi-amber);
+  color: var(--koi-ink);
+}
+
 .koi-chip-neutral {
   border: var(--border-width) solid var(--border);
   color: var(--muted);
@@ -273,4 +278,34 @@
   font-size: var(--font-s);
   font-variant-numeric: tabular-nums;
   text-align: right;
+}
+
+/* Toned: inline text in the gain, loss or warning colour */
+.koi-toned-gain {
+  color: var(--gain);
+}
+
+.koi-toned-loss {
+  color: var(--loss);
+}
+
+.koi-toned-warning {
+  color: var(--warning);
+}
+
+/* Meter: one small bar with its text, e.g. in a table cell; the bar looks like a row of Bars */
+.koi-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.koi-meter-track {
+  display: block;
+  width: 4rem;
+  height: 0.4rem;
+  border-radius: var(--radius-s);
+  background: var(--border);
+  overflow: hidden;
 }

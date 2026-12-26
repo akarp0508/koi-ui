@@ -1,4 +1,4 @@
-import { Chip, StatTile, StatTiles, Table, type Column } from '../../src'
+import { Chip, Meter, StatTile, StatTiles, Table, Toned, type Column } from '../../src'
 import { Example, Page } from '../Page'
 
 type Pond = { name: string; status: string; count: number }
@@ -45,7 +45,18 @@ export function DataPage() {
         <div className="row">
           <Chip tone="gain">+3.2%</Chip>
           <Chip tone="loss">-2%</Chip>
+          <Chip tone="warning">stale</Chip>
           <Chip>Neutral</Chip>
+        </div>
+      </Example>
+
+      <Example title="Toned and Meter" code={'<Toned tone="gain">+1 441.10 PLN</Toned>\n<Meter share={0.055} text="5.5%" />'}>
+        <div className="row">
+          <Toned tone="gain">+1 441.10 PLN</Toned>
+          <Toned tone="loss">-337.20 PLN</Toned>
+          <Toned tone="warning">no price</Toned>
+          <Meter share={0.055} text="5.5%" />
+          <Meter share={0.147} text="14.7%" />
         </div>
       </Example>
 
