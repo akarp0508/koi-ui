@@ -47,3 +47,26 @@
   padding: 0.2rem 0.55rem;
   font-size: var(--font-s);
 }
+
+/* A button with an icon: icon and label side by side; on a phone the label is hidden visually but still read out. */
+.koi-button-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.koi-button-icon {
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (max-width: 40rem) {
+  .koi-button-with-icon .koi-button-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

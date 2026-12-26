@@ -35,6 +35,14 @@ export function ButtonPage() {
           ))}
         </div>
       </Example>
+
+      <Example title="With an icon" code={'<Button variant="primary" icon="+">Add transaction</Button>'}>
+        <p>On a phone only the icon shows; the label is still read out.</p>
+        <div className="row">
+          <Button variant="primary" icon="+">Add transaction</Button>
+          <Button icon="↻">Refresh prices</Button>
+        </div>
+      </Example>
     </Page>
   )
 }
