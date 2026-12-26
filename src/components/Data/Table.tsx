@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { List, type ListItem } from './List'
 
 export type Column<Row> = {
   /** Which property of the row this column shows and sorts by. */
@@ -10,7 +11,8 @@ export type Column<Row> = {
   render?: (row: Row) => ReactNode
 }
 
-type Sort = { key: string; direction: 'asc' | 'desc' } | undefined
+/** Which column a Table is sorted by, if any. */
+export type Sort = { key: string; direction: 'asc' | 'desc' } | undefined
 
 /** The next click on a header: ascending, then descending, then unsorted. */
 export function nextSort(current: Sort, key: string): Sort {
@@ -38,13 +40,19 @@ type TableProps<Row> = {
   rowKey: (row: Row) => string | number
   /** Makes rows clickable (and reachable with the keyboard). */
   onRowClick?: (row: Row) => void
+  /** On a narrow screen (under 40rem), shows the rows as a two-line List laid out like this instead of the table. */
+  narrow?: (row: Row) => ListItem
+  /** The sort, when the app keeps it (e.g. to share it with a SortPicker); without it the Table keeps its own. */
+  sort?: Sort
+  onSortChange?: (sort: Sort) => void
 }
 
 /** A table whose columns sort when their header is clicked. */
-export function Table<Row>({ columns, rows, rowKey, onRowClick }: TableProps<Row>) {
-  const [sort, setSort] = useState<Sort>()
-
-  return (
+export function Table<Row>({ columns, rows, rowKey, onRowClick, narrow, sort: givenSort, onSortChange }: TableProps<Row>) {
+  const [ownSort, setOwnSort] = useState<Sort>()
+  const sort = onSortChange ? givenSort : ownSort
+  const setSort = onSortChange ?? setOwnSort
+  const table = (
     <div className="koi-table-scroll">
       <table>
         <thead>
@@ -84,6 +92,14 @@ export function Table<Row>({ columns, rows, rowKey, onRowClick }: TableProps<Row
           ))}
         </tbody>
       </table>
+    </div>
+  )
+  if (!narrow) return table
+  // Both are drawn and CSS shows the one that fits the width, so it also works before any measuring (and in tests).
+  return (
+    <div className="koi-table-responsive">
+      {table}
+      <List rows={sortRows(rows, sort)} rowKey={rowKey} item={narrow} onRowClick={onRowClick} />
     </div>
   )
 }

@@ -1,9 +1,12 @@
-import { act } from 'react'
+import { act, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { expect, test } from 'vitest'
 import { Bars } from './Bars'
 import { LineChart } from './LineChart'
+import { Level } from './Level'
 import { Meter } from './Meter'
+import { SortPicker } from './SortPicker'
+import { Table, type Column, type Sort } from './Table'
 import { StatTile, StatTiles } from './StatTile'
 import { Toned } from './Toned'
 
@@ -56,4 +59,53 @@ test('Toned colours its text and Meter draws its share, kept between 0 and 1', (
   expect(fills[0].style.width).toBe('25%')
   expect(fills[1].style.width).toBe('100%')
   expect(host.querySelector('.koi-meter')?.textContent).toContain('25%')
+})
+
+test('Level fills its bars up to the level and names itself', () => {
+  const host = render(<Level level={2} tone="warning" label="medium risk" />)
+  const level = host.querySelector('.koi-level')!
+  expect(level.getAttribute('aria-label')).toBe('medium risk')
+  expect(level.querySelectorAll('span')).toHaveLength(3)
+  expect(level.querySelectorAll('.koi-level-on')).toHaveLength(2)
+})
+
+test('a Table with a narrow layout also draws its rows as a List, in the same order', () => {
+  const rows = [{ name: 'Koi', count: 3 }, { name: 'Carp', count: 1 }]
+  const host = render(
+    <Table
+      columns={[{ key: 'name', label: 'Name' }, { key: 'count', label: 'Count', numeric: true }]}
+      rows={rows}
+      rowKey={(row) => row.name}
+      narrow={(row) => ({ title: row.name, value: row.count, subtitle: 'fish', noteDetail: row.name === 'Koi' ? 'pond A' : undefined })}
+    />,
+  )
+  const items = [...host.querySelectorAll('.koi-list li')].map((li) => li.querySelector('.koi-list-title')?.textContent)
+  expect(items).toEqual(['Koi', 'Carp'])
+  expect(host.querySelector('.koi-table-responsive table')).not.toBeNull()
+  expect(host.querySelectorAll('.koi-list-note-detail')).toHaveLength(1) // only the row that has a third line
+})
+
+test('a SortPicker shares its sort with the Table it belongs to', () => {
+  const rows = [{ name: 'Koi', count: 3 }, { name: 'Carp', count: 1 }, { name: 'Tench', count: 2 }]
+  const columns: Column<(typeof rows)[number]>[] = [{ key: 'name', label: 'Name' }, { key: 'count', label: 'Count', numeric: true }]
+  function Sorted() {
+    const [sort, setSort] = useState<Sort>()
+    return (
+      <>
+        <SortPicker columns={columns} sort={sort} onChange={setSort} label="Sort" />
+        <Table columns={columns} rows={rows} rowKey={(row) => row.name} narrow={(row) => ({ title: row.name })} sort={sort} onSortChange={setSort} />
+      </>
+    )
+  }
+  const host = render(<Sorted />)
+  const names = () => [...host.querySelectorAll('.koi-list-title')].map((title) => title.textContent)
+  const select = host.querySelector<HTMLSelectElement>('.koi-sort-picker select')!
+  act(() => {
+    select.value = 'count'
+    select.dispatchEvent(new Event('change', { bubbles: true }))
+  })
+  expect(names()).toEqual(['Carp', 'Tench', 'Koi'])
+  act(() => host.querySelector<HTMLButtonElement>('.koi-sort-picker button')!.click())
+  expect(names()).toEqual(['Koi', 'Tench', 'Carp'])
+  expect(host.querySelector('th[aria-sort="descending"]')?.textContent).toContain('Count') // the table shows the same sort
 })

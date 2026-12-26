@@ -301,6 +301,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* The text gets a fixed width (room for "14.7%"), so the bars of a column or list line up. */
+.koi-meter > :first-child {
+  min-width: 3.2em;
+}
+
 .koi-meter-track {
   display: block;
   width: 4rem;
@@ -308,4 +313,130 @@
   border-radius: var(--radius-s);
   background: var(--border);
   overflow: hidden;
+}
+
+/* List: two-line rows (title and subtitle left, value and detail right) with a thin line between them */
+.koi-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.koi-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.15rem var(--space-3);
+  align-items: center;
+  padding: var(--space-2) 0;
+  border-bottom: var(--border-width) solid var(--border);
+}
+
+.koi-list li:last-child {
+  border-bottom: none;
+}
+
+.koi-list-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  font-weight: 600;
+}
+
+.koi-list-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.koi-list-subtitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-2);
+  min-width: 0;
+  color: var(--muted);
+  font-size: var(--font-s);
+}
+
+.koi-list-detail {
+  font-size: var(--font-s);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* The third line's right side is secondary, like the subtitle. */
+.koi-list-note-detail {
+  color: var(--muted);
+}
+
+/* A Table with a narrow layout: the table on wide screens, the List under 40rem */
+.koi-table-responsive {
+  container-type: inline-size;
+}
+
+.koi-table-responsive > .koi-list {
+  display: none;
+}
+
+@container (max-width: 40rem) {
+  .koi-table-responsive > .koi-table-scroll {
+    display: none;
+  }
+
+  .koi-table-responsive > .koi-list {
+    display: block;
+  }
+}
+
+/* Level: signal bars of growing height, the filled ones in the tone's colour */
+.koi-level {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 0.85em;
+  vertical-align: baseline;
+}
+
+.koi-level > span {
+  width: 0.22em;
+  min-width: 3px;
+  border-radius: 1px;
+  background: var(--border);
+}
+
+.koi-level-gain > .koi-level-on {
+  background: var(--koi-lime);
+}
+
+.koi-level-warning > .koi-level-on {
+  background: var(--koi-amber);
+}
+
+.koi-level-loss > .koi-level-on {
+  background: var(--koi-orange);
+}
+
+.koi-level-neutral > .koi-level-on {
+  background: var(--muted);
+}
+
+/* SortPicker: a slim select and direction button, only where a Table shows as a List (phones) */
+.koi-sort-picker {
+  display: none;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.koi-sort-picker select,
+.koi-sort-picker button {
+  padding: 0.1rem var(--space-2);
+  font-size: var(--font-s);
+}
+
+@media (max-width: 40rem) {
+  .koi-sort-picker {
+    display: inline-flex;
+  }
 }
