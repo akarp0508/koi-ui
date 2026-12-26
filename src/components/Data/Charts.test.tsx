@@ -2,6 +2,7 @@ import { act, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { expect, test } from 'vitest'
 import { Bars } from './Bars'
+import { CandleChart, joinCandles } from './CandleChart'
 import { LineChart } from './LineChart'
 import { Level } from './Level'
 import { Meter } from './Meter'
@@ -108,4 +109,25 @@ test('a SortPicker shares its sort with the Table it belongs to', () => {
   act(() => host.querySelector<HTMLButtonElement>('.koi-sort-picker button')!.click())
   expect(names()).toEqual(['Koi', 'Tench', 'Carp'])
   expect(host.querySelector('th[aria-sort="descending"]')?.textContent).toContain('Count') // the table shows the same sort
+})
+
+const day = (date: string, open: number, close: number) => ({ date, open, close, high: Math.max(open, close) + 1, low: Math.min(open, close) - 1 })
+
+test('a candle chart colours each day by its direction and shows its prices on the arrow keys', () => {
+  const host = render(<CandleChart label="Price" candles={[day('2026-10-05', 10, 12), day('2026-10-06', 12, 11)]} reference={{ value: 9, name: 'Avg cost' }} />)
+  expect([...host.querySelectorAll('g')].map((candle) => candle.getAttribute('class'))).toEqual(['koi-candle-up', 'koi-candle-down'])
+  expect(host.querySelector('.koi-chart-reference')).not.toBeNull()
+  expect(host.querySelector('.koi-chart-legend')?.textContent).toBe('Avg cost 9')
+  press(host.querySelector('.koi-chart-plot')!, 'End')
+  expect(host.querySelector('.koi-chart-tooltip')?.textContent).toBe('2026-10-06Open 12High 13Low 10Close 11')
+})
+
+test('candles that would not fit join into weeks: first open, last close, highest high, lowest low', () => {
+  const days = [day('2026-10-05', 10, 12), day('2026-10-09', 12, 15), day('2026-10-12', 15, 14)]
+  expect(joinCandles(days, 3)).toBe(days)
+  expect(joinCandles(days, 2)).toEqual([
+    { date: '2026-10-05 – 2026-10-09', open: 10, close: 15, high: 16, low: 9 },
+    { date: '2026-10-12', open: 15, close: 14, high: 16, low: 13 },
+  ])
+  expect(joinCandles(days, 1)).toEqual([{ date: '2026-10-05 – 2026-10-12', open: 10, close: 14, high: 16, low: 9 }])
 })

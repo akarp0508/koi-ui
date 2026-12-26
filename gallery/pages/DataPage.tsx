@@ -1,5 +1,13 @@
-import { Chip, Level, Meter, StatTile, StatTiles, Table, Toned, type Column } from '../../src'
+import { CandleChart, Chip, Level, Meter, StatTile, StatTiles, Table, Toned, type Column } from '../../src'
 import { Example, Page } from '../Page'
+
+// Sixty made-up trading days that drift up and down, for the candle chart.
+const CANDLES = Array.from({ length: 60 }, (_, index) => {
+  const date = new Date(Date.UTC(2026, 8, 1) + index * 86400000).toISOString().slice(0, 10)
+  const open = 100 + Math.sin(index / 6) * 12 + (index % 5)
+  const close = open + Math.cos(index * 1.7) * 4
+  return { date, open, close, high: Math.max(open, close) + 2, low: Math.min(open, close) - 2 }
+})
 
 type Pond = { name: string; status: string; count: number }
 
@@ -89,6 +97,9 @@ export function DataPage() {
         </div>
       </Example>
 
+      <Example title="Candle chart" code={'<CandleChart label="Price" candles={days} reference={{ value: 98, name: "Avg cost" }} />'}>
+        <CandleChart label="Price" candles={CANDLES} format={(y) => y.toFixed(2)} reference={{ value: 98, name: 'Avg cost' }} />
+      </Example>
       <Example title="Table with clickable rows and custom cells">
         <Table
           columns={[
