@@ -9,13 +9,18 @@ type DockProps = DockRules & {
   label?: string
   /** Items shown side by side, equal width like Columns (use `min` for their narrowest width). */
   min?: string
+  /**
+   * For a horizontal dock: on a phone each item takes this width, e.g. '85%' so the next one peeks in, and a
+   * sideways swipe stops at an item. Without it a phone shows the items like a wide screen, at least `min` wide.
+   */
+  phoneWidth?: string
   /** Draggable items. They must be direct children, because their order sets the drop position. */
   children: ReactNode
   className?: string
 }
 
 /** A place that takes Draggables, optionally only some types and only up to a limit. */
-export function Dock({ id, label = id, accepts, max, direction = 'vertical', min = '10rem', children, className }: DockProps) {
+export function Dock({ id, label = id, accepts, max, direction = 'vertical', min = '10rem', phoneWidth, children, className }: DockProps) {
   const { drag, registerDock } = useDrag()
   const element = useRef<HTMLDivElement>(null)
 
@@ -52,8 +57,8 @@ export function Dock({ id, label = id, accepts, max, direction = 'vertical', min
     <div
       ref={element}
       // A horizontal dock lays itself out like Columns
-      className={['koi-dock', horizontal && 'koi-columns', className].filter(Boolean).join(' ')}
-      style={horizontal ? ({ '--koi-columns-min': min } as CSSProperties) : undefined}
+      className={['koi-dock', horizontal && 'koi-columns', horizontal && phoneWidth && 'koi-columns-phone-snap', className].filter(Boolean).join(' ')}
+      style={horizontal ? ({ '--koi-columns-min': min, '--koi-columns-phone': phoneWidth } as CSSProperties) : undefined}
       data-direction={direction}
       data-dock-state={state}
     >
