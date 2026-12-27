@@ -1,6 +1,6 @@
 # koi-ui
 
-A React component library and style for my apps (koifolio, KoiCenter and others), so they share one look. Theming comes from the [koibranding](../../Branding/koibranding) palette and logo.
+A React component library and style for desktop and phone apps (Tauri + React), so several apps share one look: design tokens, light and dark themes, and components from buttons and forms to an app shell, charts, drag and drop and a chat panel.
 
 > **Status:** early. Tokens, themes, base styles and several components exist; see the gallery. Plans: [docs/](docs/planning/README.md).
 
@@ -15,15 +15,15 @@ The gallery has a page per component, a theme picker and a phone-width view.
 
 ## Using koi-ui in an app
 
-The repo is private, so the machine needs access to it over SSH (a GitHub SSH key). The app needs `react` and `react-dom` (19+); Vite and Tauri apps already have them.
+The app needs `react` and `react-dom` (19+); Vite and Tauri apps already have them.
 
-**1. Install from git** (replace `<owner>` with the GitHub account that owns the repo):
+**1. Install from GitHub:**
 
 ```
-npm install git+ssh://git@github.com/<owner>/koi-ui.git
+npm install github:akarp0508/koi-ui
 ```
 
-npm clones the repo and builds the library on install. To pin a version, add a tag or commit: `...koi-ui.git#v0.1.0`.
+npm clones the repo and builds the library on install (newer npm versions ask you to allow that: add `"allowScripts": { "github:akarp0508/koi-ui": true }` to the app's `package.json`). To pin a version, add a tag or commit: `github:akarp0508/koi-ui#<commit>`.
 
 **2. Load the styles once**, at the top of the app's entry file (`main.tsx`):
 
@@ -65,4 +65,8 @@ npm install ../koi-ui          # in the app
 npm run dev:lib               # in koi-ui: rebuilds on every save
 ```
 
-Vite sometimes needs a restart after the linked package changes. Switch back to the git install before committing the app's `package.json`.
+Vite sometimes needs a restart after the linked package changes. Switch back to the GitHub install before committing the app's `package.json`.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
