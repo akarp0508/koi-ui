@@ -58,11 +58,11 @@
   display: none;
 }
 
-/* The grip sits in the item's left padding; shown on hover or focus, always on touch screens */
+/* The grip sits at the item's right end, clear of the active bar and the icon; shown on hover or focus, always on touch screens */
 .koi-nav-grip {
-  position: absolute;
-  left: 0;
+  order: 1;
   display: flex;
+  margin-left: auto;
   opacity: 0;
 }
 
