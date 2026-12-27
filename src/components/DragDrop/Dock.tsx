@@ -10,8 +10,9 @@ type DockProps = DockRules & {
   /** Items shown side by side, equal width like Columns (use `min` for their narrowest width). */
   min?: string
   /**
-   * For a horizontal dock: on a phone each item takes this width, e.g. '85%' so the next one peeks in, and a
-   * sideways swipe stops at an item. Without it a phone shows the items like a wide screen, at least `min` wide.
+   * For a horizontal dock: on a phone each item takes this width, e.g. '100%' for one item per screen (or '85%'
+   * so the next one peeks in), and each sideways swipe moves exactly one item. Without it a phone shows the
+   * items like a wide screen, at least `min` wide.
    */
   phoneWidth?: string
   /** Draggable items. They must be direct children, because their order sets the drop position. */

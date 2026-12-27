@@ -139,6 +139,8 @@
     flex: 0 0 var(--koi-columns-phone);
     min-width: 0;
     scroll-snap-align: start;
+    /* One swipe moves one item, however fast: a page at a time, not a free scroll */
+    scroll-snap-stop: always;
   }
 
   /* While an item is dragged the row scrolls by itself near its edges: snapping would pull it back */
