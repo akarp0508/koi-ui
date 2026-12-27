@@ -15,12 +15,21 @@ const PAGES = [
 ]
 const MORE = [{ name: 'Archive', icon: icon('M3 7h18M5 7v13h14V7M9 11h6') }]
 
+/** Puts the page named `id` at `index` among the others. */
+function moveOne<T extends { name: string }>(list: T[], id: string, index: number) {
+  const moved = list.find((entry) => entry.name === id)!
+  const others = list.filter((entry) => entry !== moved)
+  return [...others.slice(0, index), moved, ...others.slice(index)]
+}
+
 /** A small example app, shown inside the "App shell" page. */
 export function ShellDemo({ themeState, phoneNav }: { themeState: ThemeState; phoneNav?: 'bar' | 'drawer' }) {
   const [page, setPage] = useState('Home')
+  // The boards can be reordered: drag a grip, or Alt+Up / Alt+Down on a focused item
+  const [pages, setPages] = useState(PAGES)
   const [chatOpen, setChatOpen] = useState(false)
-  const item = ({ name, icon }: { name: string; icon: React.ReactNode }) => (
-    <NavItem key={name} href="#/demo" icon={icon} active={page === name} onClick={() => setPage(name)}>
+  const item = ({ name, icon }: { name: string; icon: React.ReactNode }, sortable = false) => (
+    <NavItem key={name} id={sortable ? name : undefined} href="#/demo" icon={icon} active={page === name} onClick={() => setPage(name)}>
       {name}
     </NavItem>
   )
@@ -31,8 +40,8 @@ export function ShellDemo({ themeState, phoneNav }: { themeState: ThemeState; ph
       phoneNav={phoneNav}
       nav={
         <>
-          <NavGroup title="Boards">{PAGES.map(item)}</NavGroup>
-          <NavGroup title="More">{MORE.map(item)}</NavGroup>
+          <NavGroup title="Boards" onMove={(id, index) => setPages(moveOne(pages, id, index))}>{pages.map((page) => item(page, true))}</NavGroup>
+          <NavGroup title="More">{MORE.map((page) => item(page))}</NavGroup>
         </>
       }
       sidebarActions={<button onClick={() => setChatOpen(true)}><span aria-hidden="true">✦</span> Chat</button>}

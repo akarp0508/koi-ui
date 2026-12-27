@@ -8,12 +8,15 @@ export function LayoutPage() {
         title="Heading"
         code={`<Heading level={1}>Title</Heading>
 <Heading level={2}>Section</Heading>
-<Heading level={2} size="small" actions={<Button size="small">Add</Button>}>A small h2</Heading>`}
+<Heading level={2} size="small" actions={<Button size="small">Add</Button>}>A small h2</Heading>
+<Heading level={1} tools={<input type="search" aria-label="Search" />} actions={<Button icon="+">Add</Button>}>Board</Heading>`}
       >
         <Heading level={1}>Title (h1)</Heading>
         <Heading level={2}>Section (h2)</Heading>
         <Heading level={3}>Small (h3)</Heading>
         <Heading level={2} size="small" actions={<Button size="small">Add</Button>}>A small h2 with actions</Heading>
+        {/* The tools go to their own line under the title on a phone */}
+        <Heading level={1} tools={<input type="search" aria-label="Search" placeholder="Search…" />} actions={<Button icon="+">Add</Button>}>With tools</Heading>
       </Example>
 
       <Example
