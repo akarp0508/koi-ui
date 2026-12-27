@@ -10,7 +10,7 @@ type NavItemProps = ComponentProps<'a'> & {
 
 /**
  * One navigation link. Plain <a>, so it works with any router: pass its href or wrap onClick.
- * In a NavGroup with `onMove`, an item with an `id` gets a grip and moves with Alt+Up / Alt+Down.
+ * In a NavGroup with `onMove`, an item with an `id` gets a grip at its right end and moves with Alt+Up / Alt+Down.
  */
 export function NavItem({ active, icon, className, children, onKeyDown, ...props }: NavItemProps) {
   const sortable = useSortableNav()
