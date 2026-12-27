@@ -2,7 +2,7 @@
 
 A React component library and style for desktop and phone apps (Tauri + React), so several apps share one look: design tokens, light and dark themes, and components from buttons and forms to an app shell, charts, drag and drop and a chat panel.
 
-> **Status:** early. Tokens, themes, base styles and several components exist; see the gallery. Plans: [docs/](docs/planning/README.md).
+> **Status:** early. Tokens, themes, base styles and several components exist; see the gallery.
 
 ## Preview the components
 
