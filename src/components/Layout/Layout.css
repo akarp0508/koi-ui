@@ -27,6 +27,31 @@
   gap: var(--space-2);
 }
 
+/* Tools (e.g. a search box) sit after the title; on a phone they take a line of their own under the title row */
+.koi-heading-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  .koi-heading-row:has(> .koi-heading-tools) {
+    flex-wrap: wrap;
+  }
+
+  .koi-heading-tools {
+    order: 1;
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
+
+  .koi-heading-tools > input {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
 .koi-card {
   display: block;
   width: 100%;
@@ -102,6 +127,26 @@
 .koi-columns > .koi-draggable > * {
   flex: 1;
   min-width: 0;
+}
+
+/* A horizontal Dock with `phoneWidth`: on a phone each item takes that width and a swipe stops at an item */
+@media (max-width: 640px) {
+  .koi-columns-phone-snap {
+    scroll-snap-type: x mandatory;
+  }
+
+  .koi-columns-phone-snap > * {
+    flex: 0 0 var(--koi-columns-phone);
+    min-width: 0;
+    scroll-snap-align: start;
+    /* One swipe moves one item, however fast: a page at a time, not a free scroll */
+    scroll-snap-stop: always;
+  }
+
+  /* While an item is dragged the row scrolls by itself near its edges: snapping would pull it back */
+  .koi-columns-phone-snap:has([data-koi-dragging]) {
+    scroll-snap-type: none;
+  }
 }
 
 .koi-card-title > .koi-heading,

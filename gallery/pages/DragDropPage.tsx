@@ -51,7 +51,7 @@ export function DragDropPage() {
       <Example
         title="Reorderable columns"
         code={`<DragDropProvider onMove={onMove}>
-  <Dock id="board" direction="horizontal" accepts={['column']} min="10rem">
+  <Dock id="board" direction="horizontal" accepts={['column']} min="10rem" phoneWidth="100%">
     <Draggable id="todo" type="column" dock="board" handle>
       <Card title="To do" leading={<DragHandle />}>
         <Dock id="todo" accepts={['card']}>...cards...</Dock>
@@ -66,7 +66,8 @@ export function DragDropPage() {
             else setBoardCards(moveItem(boardCards, move, (title) => title))
           }}
         >
-          <Dock id="board" label="Board" direction="horizontal" accepts={['column']} min="10rem">
+          {/* On a phone each column fills the screen and a swipe moves one column */}
+          <Dock id="board" label="Board" direction="horizontal" accepts={['column']} min="10rem" phoneWidth="100%">
             {columnOrder.map((id) => (
               <Draggable key={id} id={id} type="column" dock="board" label={TITLES[id]} handle>
                 <Panel title={TITLES[id]} titleLevel={3} leading={<DragHandle label={`Move ${TITLES[id]}`} />}>

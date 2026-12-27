@@ -7,6 +7,11 @@ type HeadingProps = {
   size?: 'title' | 'section' | 'small'
   /** Buttons or links shown at the right end of the heading's row. */
   actions?: ReactNode
+  /**
+   * Controls such as a search box: in the row between the title and the actions on a wide screen, on a line of
+   * their own under them on a phone, where the row has no room for them.
+   */
+  tools?: ReactNode
   /** Set when something else needs to point at the heading, e.g. aria-labelledby. */
   id?: string
   children: ReactNode
@@ -15,14 +20,15 @@ type HeadingProps = {
 const DEFAULT_SIZE = { 1: 'title', 2: 'section', 3: 'small', 4: 'small' } as const
 
 /** A heading whose meaning (level) and look (size) are chosen separately, e.g. a small h2 for a panel title. */
-export function Heading({ level, size = DEFAULT_SIZE[level], actions, id, children }: HeadingProps) {
+export function Heading({ level, size = DEFAULT_SIZE[level], actions, tools, id, children }: HeadingProps) {
   const Tag = `h${level}` as const
   const heading = <Tag id={id} className={`koi-heading koi-heading-${size}`}>{children}</Tag>
-  if (!actions) return heading
+  if (!actions && !tools) return heading
   return (
     <div className="koi-heading-row">
       {heading}
-      <div className="koi-heading-actions">{actions}</div>
+      {tools && <div className="koi-heading-tools">{tools}</div>}
+      {actions && <div className="koi-heading-actions">{actions}</div>}
     </div>
   )
 }
