@@ -1,4 +1,4 @@
-import { CandleChart, Chip, Level, Markdown, Meter, StatTile, StatTiles, Table, Toned, type Column } from '../../src'
+import { CandleChart, Chip, CHIP_COLORS, Level, Markdown, Meter, StatTile, StatTiles, Table, Toned, type Column } from '../../src'
 import { Example, Page } from '../Page'
 
 // Sixty made-up trading days that drift up and down, for the candle chart.
@@ -55,6 +55,12 @@ export function DataPage() {
           <Chip tone="loss">-2%</Chip>
           <Chip tone="warning">stale</Chip>
           <Chip>Neutral</Chip>
+        </div>
+      </Example>
+
+      <Example title="Chip colours, for labels" code={'<Chip color="blue">UI</Chip>  // one of CHIP_COLORS'}>
+        <div className="row">
+          {CHIP_COLORS.map((color) => <Chip key={color} color={color}>{color}</Chip>)}
         </div>
       </Example>
 
