@@ -117,6 +117,16 @@
   color: var(--muted);
 }
 
+/* Label colours (Chip's `color`): ink text on a bright fill, like the brand chips */
+.koi-chip-color-grey { background: var(--chip-grey); color: var(--koi-ink); }
+.koi-chip-color-red { background: var(--chip-red); color: var(--koi-ink); }
+.koi-chip-color-orange { background: var(--chip-orange); color: var(--koi-ink); }
+.koi-chip-color-yellow { background: var(--chip-yellow); color: var(--koi-ink); }
+.koi-chip-color-green { background: var(--chip-green); color: var(--koi-ink); }
+.koi-chip-color-teal { background: var(--chip-teal); color: var(--koi-ink); }
+.koi-chip-color-blue { background: var(--chip-blue); color: var(--koi-ink); }
+.koi-chip-color-purple { background: var(--chip-purple); color: var(--koi-ink); }
+
 /* LineChart */
 .koi-chart {
   margin: 0;

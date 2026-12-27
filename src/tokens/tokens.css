@@ -21,6 +21,16 @@
   --koi-orange: #ff5a1f;
   --koi-amber: #ffc21a;
 
+  /* Label colours for Chip's `color`, the same in every theme, bright enough for ink text */
+  --chip-grey: #c4c8d0;
+  --chip-red: #ff7a7a;
+  --chip-orange: #ffa45c;
+  --chip-yellow: #ffd95a;
+  --chip-green: #7fdc8a;
+  --chip-teal: #5fd6c8;
+  --chip-blue: #7ab8ff;
+  --chip-purple: #c39bff;
+
   --font-xs: 0.8rem;
   --font-s: 0.87rem;
   --font-m: 1rem;
