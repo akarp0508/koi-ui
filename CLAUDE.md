@@ -2,11 +2,20 @@
 
 ## Status
 
-Planning phase: the work is markdown in `docs/planning/`. Don't write code until the plan for that piece is agreed. Anything in the docs marked **Proposed** is a suggestion, not a decision: confirm it with the user, then move it to **Agreed**. Don't add new items to the docs without the user's say-so; open ideas stay in chat. Build one piece at a time.
+Building piece by piece. Agree each component (look and API) with the user before writing code, and build one at a time.
 
 ## What it is
 
-koi-ui is a React + TypeScript component library and style used by several apps. See `README.md` and `docs/planning/`.
+koi-ui is a React + TypeScript component library and style used by several apps. See `README.md`; the gallery (`npm run gallery`) shows every component.
+
+## Rules for every component
+
+- Uses only tokens, never raw colours.
+- Works with keyboard and has accessible labels.
+- Looks right in light and dark, and on a narrow screen.
+- Has a page in the gallery.
+- Has a short usage note in the doc comment, and tests for logic (not for pixels).
+- Text comes from the app through props with English defaults, so the library holds no language.
 
 ## Conventions
 
