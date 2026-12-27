@@ -30,7 +30,8 @@ test('with onMove, items with an id get a grip, and Alt+Up / Alt+Down move them 
       <NavItem href="#new">+ New</NavItem>
     </NavGroup>,
   )
-  expect([...host.querySelectorAll('[role="img"]')].map((grip) => grip.getAttribute('aria-label'))).toEqual(['Move A', 'Move B'])
+  // Grips for the pointer, hidden from screen readers (they use Alt+arrows)
+  expect([...host.querySelectorAll('.koi-nav-grip')].map((grip) => grip.getAttribute('aria-hidden'))).toEqual(['true', 'true'])
   // The item without an id stays last, outside the sortable ones
   expect(host.querySelector('.koi-nav-dock')?.textContent).not.toContain('+ New')
 

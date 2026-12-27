@@ -15,7 +15,6 @@ type NavItemProps = ComponentProps<'a'> & {
 export function NavItem({ active, icon, className, children, onKeyDown, ...props }: NavItemProps) {
   const sortable = useSortableNav()
   const id = sortable && props.id
-  const text = typeof children === 'string' ? children : ''
 
   return (
     <a
@@ -31,9 +30,10 @@ export function NavItem({ active, icon, className, children, onKeyDown, ...props
       }}
     >
       {id && (
-        // A click on the grip must not follow the link
-        <span className="koi-nav-grip" onClick={(event) => event.preventDefault()}>
-          <DragHandle size="1rem" label={sortable.gripLabel(text)} />
+        // For the mouse and touch only: hidden from screen readers, which move the item with Alt+Up / Alt+Down
+        // (aria-keyshortcuts), so the link's name stays its text. A click on the grip must not follow the link.
+        <span className="koi-nav-grip" aria-hidden="true" onClick={(event) => event.preventDefault()}>
+          <DragHandle size="1rem" />
         </span>
       )}
       {icon && <span className="koi-nav-icon" aria-hidden="true">{icon}</span>}

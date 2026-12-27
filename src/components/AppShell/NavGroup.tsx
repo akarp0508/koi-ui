@@ -11,8 +11,6 @@ type NavGroupProps = {
    * others (0 = first). Items without an id stay after the sortable ones, e.g. "+ New board".
    */
   onMove?: (id: string, index: number) => void
-  /** The grip's name for screen readers, given the item's text. Default "Move <text>". */
-  gripLabel?: (text: string) => string
   children: ReactNode
 }
 
@@ -20,7 +18,6 @@ type NavGroupProps = {
 type SortableNav = {
   /** Moves an item one place up (-1) or down (+1). */
   moveBy: (id: string, step: -1 | 1) => void
-  gripLabel: (text: string) => string
 }
 
 export const SortableNavContext = createContext<SortableNav | undefined>(undefined)
@@ -33,7 +30,7 @@ const textOf = (node: ReactNode): string => (typeof node === 'string' || typeof 
  * A titled group of NavItems, e.g. "Boards". On a phone the title is hidden and the items join the bottom bar.
  * With `onMove` its items can be reordered: `<NavGroup title="Boards" onMove={(id, index) => …}><NavItem id={board.id} …>`.
  */
-export function NavGroup({ title, onMove, gripLabel = (text) => `Move ${text}`, children }: NavGroupProps) {
+export function NavGroup({ title, onMove, children }: NavGroupProps) {
   const dockId = useId()
   if (!onMove) {
     return (
@@ -56,7 +53,7 @@ export function NavGroup({ title, onMove, gripLabel = (text) => `Move ${text}`, 
   return (
     <div className="koi-nav-group" role="group" aria-label={title}>
       <span className="koi-nav-title">{title}</span>
-      <SortableNavContext value={{ moveBy, gripLabel }}>
+      <SortableNavContext value={{ moveBy }}>
         <DragDropProvider onMove={(move) => onMove(move.id, move.index)}>
           <Dock id={dockId} label={title} className="koi-nav-dock">
             {sortable.map((child) => {
