@@ -14,11 +14,16 @@ type DraggableProps = {
   label?: string
   /** With a handle, only a DragHandle inside starts the drag; the rest of the item stays clickable and scrolls on touch. */
   handle?: boolean
+  /**
+   * false leaves out the item's own keyboard moving (Space or Enter on the item) and its tab stop, for an item
+   * that is already focusable and moves with keys of its own, like a sortable NavItem. Default true.
+   */
+  keyboard?: boolean
   children: ReactNode
 }
 
 /** An item that can be picked up with a mouse or a finger and dropped on a Dock. */
-export function Draggable({ id, type, dock, label = id, handle, children }: DraggableProps) {
+export function Draggable({ id, type, dock, label = id, handle, keyboard = true, children }: DraggableProps) {
   const { drag, press, pickUp, instructionsId } = useDrag()
   const dragging = drag?.id === id
   const item = { id, type, fromDock: dock, label }
@@ -36,10 +41,10 @@ export function Draggable({ id, type, dock, label = id, handle, children }: Drag
         className={['koi-draggable', handle && 'koi-draggable-handle'].filter(Boolean).join(' ')}
         data-koi-draggable=""
         data-koi-id={id}
-        tabIndex={0}
-        aria-roledescription="draggable"
-        aria-describedby={instructionsId}
-        onKeyDown={onKeyDown}
+        tabIndex={keyboard ? 0 : undefined}
+        aria-roledescription={keyboard ? 'draggable' : undefined}
+        aria-describedby={keyboard ? instructionsId : undefined}
+        onKeyDown={keyboard ? onKeyDown : undefined}
         data-koi-dragging={dragging ? '' : undefined}
         data-ghost={dragging && !drag.target ? '' : undefined}
         onPointerDown={handle ? undefined : onPress}
