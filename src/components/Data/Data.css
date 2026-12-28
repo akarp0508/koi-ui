@@ -43,6 +43,47 @@
   color: var(--loss);
 }
 
+/* StatStrip: equal columns side by side, split by thin lines; one row even on a phone. */
+.koi-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 0;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-m);
+}
+
+.koi-strip > div {
+  padding: var(--space-2) var(--space-1);
+  text-align: center;
+}
+
+.koi-strip > div + div {
+  border-left: var(--border-width) solid var(--border);
+}
+
+.koi-strip dt {
+  color: var(--muted);
+  font-size: var(--font-s);
+}
+
+.koi-strip dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.koi-strip-gain dd {
+  color: var(--gain);
+}
+
+.koi-strip-loss dd {
+  color: var(--loss);
+}
+
 .koi-table-scroll {
   overflow-x: auto;
 }

@@ -10,6 +10,7 @@ import { Meter } from './Meter'
 import { SortPicker } from './SortPicker'
 import { Table, type Column, type Sort } from './Table'
 import { StatTile, StatTiles } from './StatTile'
+import { StatStrip } from './StatStrip'
 import { Toned } from './Toned'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
@@ -63,6 +64,12 @@ test('bars are as long as their share, never past the track', () => {
   const fills = [...host.querySelectorAll<HTMLElement>('.koi-bars-fill')].map((fill) => fill.style.width)
   expect(fills).toEqual(['25%', '100%'])
   expect(host.querySelector('.koi-bars')?.textContent).toBe('Banks25%Odd140%')
+})
+
+test('a stat strip names itself and colours each value by its tone', () => {
+  const host = render(<StatStrip label="Return" items={[{ label: '3M', value: '+5%', tone: 'gain' }, { label: '5Y', value: '–' }]} />)
+  expect(host.querySelector('.koi-strip')?.getAttribute('aria-label')).toBe('Return')
+  expect([...host.querySelectorAll('.koi-strip > div')].map((item) => [item.className, item.textContent])).toEqual([['koi-strip-gain', '3M+5%'], ['', '5Y–']])
 })
 
 test('a wide stat tile is marked so it can take the row on narrow screens', () => {

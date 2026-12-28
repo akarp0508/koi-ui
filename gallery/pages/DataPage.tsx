@@ -1,4 +1,4 @@
-import { CandleChart, Chip, CHIP_COLORS, Level, Markdown, Meter, StatTile, StatTiles, Table, Toned, type Column } from '../../src'
+import { CandleChart, Chip, CHIP_COLORS, Level, Markdown, Meter, StatStrip, StatTile, StatTiles, Table, Toned, type Column } from '../../src'
 import { Example, Page } from '../Page'
 
 // Sixty made-up trading days that drift up and down, for the candle chart.
@@ -40,6 +40,22 @@ export function DataPage() {
           <StatTile label="Balance" value="-320 €" change="+5% vs last month" tone="loss" changeTone="gain" />
           <StatTile label="Overdue" value="3" change="-2 since Monday" tone="loss" />
         </StatTiles>
+      </Example>
+
+      <Example
+        title="StatStrip"
+        code={'<StatStrip label="Return" items={[{ label: "3M", value: "+5.2%", tone: "gain" }, ...]} />'}
+      >
+        <StatStrip
+          label="Return"
+          items={[
+            { label: '3M', value: '+5.2%', tone: 'gain' },
+            { label: '6M', value: '-1.8%', tone: 'loss' },
+            { label: '1Y', value: '+12.4%', tone: 'gain' },
+            { label: '3Y', value: '+31.0%', tone: 'gain' },
+            { label: '5Y', value: '–' },
+          ]}
+        />
       </Example>
 
       <Example
