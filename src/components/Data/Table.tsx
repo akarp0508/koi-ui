@@ -42,13 +42,15 @@ type TableProps<Row> = {
   onRowClick?: (row: Row) => void
   /** On a narrow screen (under 40rem), shows the rows as a two-line List laid out like this instead of the table. */
   narrow?: (row: Row) => ListItem
+  /** The narrow List draws each row as a card (see List's `cards`). */
+  narrowCards?: boolean
   /** The sort, when the app keeps it (e.g. to share it with a SortPicker); without it the Table keeps its own. */
   sort?: Sort
   onSortChange?: (sort: Sort) => void
 }
 
 /** A table whose columns sort when their header is clicked. */
-export function Table<Row>({ columns, rows, rowKey, onRowClick, narrow, sort: givenSort, onSortChange }: TableProps<Row>) {
+export function Table<Row>({ columns, rows, rowKey, onRowClick, narrow, narrowCards, sort: givenSort, onSortChange }: TableProps<Row>) {
   const [ownSort, setOwnSort] = useState<Sort>()
   const sort = onSortChange ? givenSort : ownSort
   const setSort = onSortChange ?? setOwnSort
@@ -99,7 +101,7 @@ export function Table<Row>({ columns, rows, rowKey, onRowClick, narrow, sort: gi
   return (
     <div className="koi-table-responsive">
       {table}
-      <List rows={sortRows(rows, sort)} rowKey={rowKey} item={narrow} onRowClick={onRowClick} />
+      <List rows={sortRows(rows, sort)} rowKey={rowKey} item={narrow} onRowClick={onRowClick} cards={narrowCards} />
     </div>
   )
 }
