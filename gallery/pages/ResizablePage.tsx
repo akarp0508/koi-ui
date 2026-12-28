@@ -17,14 +17,14 @@ export function ResizablePage() {
       <Example
         title="Chart with bars, and a table under it"
         code={`<ResizableRow label="Value and sectors" split={split} defaultSplit={0.66} onSplitChange={setSplit} height={height ?? 320} onHeightChange={setHeight}>
-  <Card title="Value over time"><LineChart fill ... /></Card>
+  <Card title="Value over time"><LineChart fill fromZero ... /></Card>
   <Card title="By sector"><Bars ... /></Card>
 </ResizableRow>`}
       >
         <div>{/* No gap: the bar under each row is the space between rows. */}
           <ResizableRow label="Value and sectors" split={split} defaultSplit={0.66} onSplitChange={setSplit} height={top ?? 320} onHeightChange={setTop}>
             <Card title="Value over time">
-              <LineChart fill label="Value over time" tone="gain" points={value} reference={paid} names={{ line: 'value', reference: 'paid in', difference: 'gain' }} format={money} />
+              <LineChart fill fromZero label="Value over time" tone="gain" points={value} reference={paid} names={{ line: 'value', reference: 'paid in', difference: 'gain' }} format={money} />
             </Card>
             <Card title="By sector">
               <Bars label="By sector" items={[{ label: 'Banks', share: 0.42, text: '42%' }, { label: 'Media', share: 0.31, text: '31%' }, { label: 'Retail', share: 0.27, text: '27%' }]} />
