@@ -112,6 +112,11 @@ test('a Table with a narrow layout also draws its rows as a List, in the same or
   expect(host.querySelectorAll('.koi-list-note-detail')).toHaveLength(1) // only the row that has a third line
 })
 
+test('a Table can draw its phone list as cards', () => {
+  const host = render(<Table columns={[{ key: 'name', label: 'Name' }]} rows={[{ name: 'Koi' }]} rowKey={(row) => row.name} narrow={(row) => ({ title: row.name })} narrowCards />)
+  expect(host.querySelector('.koi-list')?.classList.contains('koi-list-cards')).toBe(true)
+})
+
 test('a SortPicker shares its sort with the Table it belongs to', () => {
   const rows = [{ name: 'Koi', count: 3 }, { name: 'Carp', count: 1 }, { name: 'Tench', count: 2 }]
   const columns: Column<(typeof rows)[number]>[] = [{ key: 'name', label: 'Name' }, { key: 'count', label: 'Count', numeric: true }]

@@ -22,12 +22,14 @@ type ListProps<Row> = {
   onRowClick?: (row: Row) => void
   /** Names the list for screen readers. */
   label?: string
+  /** Each row a bordered card of its own, with a gap between, instead of rows split by thin lines (e.g. events). */
+  cards?: boolean
 }
 
-/** A compact list of two- (or three-) line rows separated by thin lines, e.g. holdings on a phone. */
-export function List<Row>({ rows, rowKey, item, onRowClick, label }: ListProps<Row>) {
+/** A compact list of two- (or three-) line rows separated by thin lines, e.g. holdings on a phone; or with `cards`, one card per row. */
+export function List<Row>({ rows, rowKey, item, onRowClick, label, cards }: ListProps<Row>) {
   return (
-    <ul className="koi-list" aria-label={label}>
+    <ul className={cards ? 'koi-list koi-list-cards' : 'koi-list'} aria-label={label}>
       {rows.map((row) => {
         const { title, subtitle, value, detail, note, noteDetail } = item(row)
         return (

@@ -455,6 +455,19 @@
   white-space: nowrap;
 }
 
+/* List with cards: each row is a bordered card like a Card, with a gap below all but the last. */
+.koi-list-cards li,
+.koi-list-cards li:last-child {
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+}
+
+.koi-list-cards li + li {
+  margin-top: var(--space-2);
+}
+
 /* The third line's right side is secondary, like the subtitle. */
 .koi-list-note-detail {
   color: var(--muted);

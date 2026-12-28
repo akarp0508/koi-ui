@@ -101,6 +101,21 @@ export function DataPage() {
         />
       </Example>
 
+      <Example
+        title="Table whose phone list is cards"
+        code={`<Table columns={columns} rows={rows} rowKey={(row) => row.name} narrowCards
+  narrow={(row) => ({ title: row.name, value: row.count, subtitle: row.status })} />`}
+      >
+        <p>Make the window narrower than 40rem: each row becomes a card of its own.</p>
+        <Table
+          columns={COLUMNS}
+          rows={PONDS}
+          rowKey={(row) => row.name}
+          narrowCards
+          narrow={(row) => ({ title: row.name, value: <Chip>{row.status}</Chip>, subtitle: `${row.count} fish` })}
+        />
+      </Example>
+
       <Example title="Level" code={'<Level level={2} tone="warning" label="medium risk" />'}>
         <div className="row">
           <Level level={1} tone="gain" label="low risk" /> low
