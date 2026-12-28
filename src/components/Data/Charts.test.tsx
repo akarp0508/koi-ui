@@ -4,6 +4,7 @@ import { expect, test } from 'vitest'
 import { Bars } from './Bars'
 import { CandleChart, joinCandles } from './CandleChart'
 import { LineChart } from './LineChart'
+import { niceScale, tickText } from './axis'
 import { Level } from './Level'
 import { Meter } from './Meter'
 import { SortPicker } from './SortPicker'
@@ -37,6 +38,24 @@ test('a line chart draws the dashed reference and shows both values in its toolt
   expect(host.querySelector('.koi-chart-tooltip')?.textContent).toBe('TueValue 120Paid in 90Gain 30')
   press(host.querySelector('.koi-chart-plot')!, 'ArrowLeft')
   expect(host.querySelector('.koi-chart-tooltip')?.textContent).toBe('MonValue 100Paid in 90Gain 10')
+})
+
+test('the value scale widens to round steps', () => {
+  expect(niceScale(130, 5970).ticks).toEqual([0, 2000, 4000, 6000])
+  expect(niceScale(61.2, 66.9).ticks).toEqual([60, 62, 64, 66, 68])
+  expect(niceScale(0.12, 0.31).ticks).toEqual([0.1, 0.15, 0.2, 0.25, 0.3, 0.35])
+  expect(niceScale(5, 5).ticks).toEqual([0, 2.5, 5, 7.5, 10])
+  expect(tickText(7.5, [0, 2.5, 5, 7.5, 10])).toBe((7.5).toLocaleString(undefined, { minimumFractionDigits: 1 }))
+})
+
+test('a line chart labels its axis, and fromZero starts it at 0', () => {
+  const points = [{ x: 'Mon', y: 5000 }, { x: 'Tue', y: 6000 }]
+  const labels = (host: HTMLElement) => [...host.querySelectorAll('.koi-chart-axis > span')].map((span) => span.textContent)
+  const tight = render(<LineChart label="Value" points={points} tickFormat={String} />)
+  expect(labels(tight)).toEqual(['5000', '5250', '5500', '5750', '6000'])
+  expect(tight.querySelectorAll('.koi-chart-grid')).toHaveLength(5)
+  const fromZero = render(<LineChart label="Value" points={points} tickFormat={String} fromZero />)
+  expect(labels(fromZero)).toEqual(['0', '2000', '4000', '6000'])
 })
 
 test('bars are as long as their share, never past the track', () => {
